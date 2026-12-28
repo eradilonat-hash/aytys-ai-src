@@ -1,1 +1,41 @@
-{"version":"0.0.1","configurations":[{"name":"dev","runtimeExecutable":"node","runtimeArgs":["node_modules/vite/bin/vite.js","--port","5183","--strictPort"],"port":5183},{"name":"single","runtimeExecutable":"node","runtimeArgs":["node_modules/vite/bin/vite.js","preview","--outDir","dist-single","--port","5184","--strictPort"],"port":5184}]}
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dev",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "--port",
+        "5183",
+        "--strictPort"
+      ],
+      "port": 5183
+    },
+    {
+      "name": "single",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "preview",
+        "--outDir",
+        "dist-single",
+        "--port",
+        "5184",
+        "--strictPort"
+      ],
+      "port": 5184
+    },
+    {
+      "name": "play",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "server/play.ts",
+        "--port",
+        "5199",
+        "--strictPort"
+      ],
+      "port": 5199
+    }
+  ]
+}

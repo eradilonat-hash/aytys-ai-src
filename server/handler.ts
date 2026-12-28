@@ -44,7 +44,7 @@ function addressOf(req: IncomingMessage) {
 }
 
 /** Качество строфы отдаётся игроку коротко: хватило ли его и что не так. */
-const present = ({ lines, quality }: Reply) => ({ lines, warning: !quality.passed, issues: quality.passed ? [] : quality.issues.filter((i) => i.confidence !== 'low').map((i) => i.text) })
+const present = ({ lines, quality, relevance, heardRelevance }: Reply) => ({ lines, ...(relevance === undefined ? {} : { relevance: { human: heardRelevance ?? null, ai: relevance } }), warning: !quality.passed, issues: quality.passed ? [] : quality.issues.filter((i) => i.confidence !== 'low').map((i) => i.text) })
 
 /** GET: какой ИИ подключён. POST: ответ акына, /judge: оценка раунда. Стихи игроков в журнал не пишутся. */
 export async function handleAqyn(req: IncomingMessage, res: ServerResponse) {

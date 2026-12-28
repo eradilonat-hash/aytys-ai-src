@@ -48,7 +48,7 @@ export function Duel() {
       <div ref={stageRef} className="shell relative mt-10 grid grid-cols-[1fr_auto_1fr] md:mt-14">
         <motion.div style={{ x: left }} className="min-w-0">
           <div className="relative h-[clamp(11.5rem,44vw,37rem)]">
-            <div aria-hidden className="absolute inset-0 bg-[radial-gradient(closest-side,rgb(243_238_227/.07),transparent)]" />
+            <div aria-hidden className="absolute inset-0 bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--color-milk)_7%,transparent),transparent)]" />
             <RingBust kind="human" yaw={0.5} className="relative h-full w-full" />
           </div>
           <h3 className="mt-6 text-center text-[clamp(1.7rem,5vw,4.4rem)] leading-none text-milk">АДАМ</h3>
@@ -70,7 +70,7 @@ export function Duel() {
                 <Medallion className="slow-spin size-[clamp(11.5rem,42vw,36rem)] text-gold/50" />
               </motion.div>
             </motion.div>
-            <div aria-hidden className="absolute inset-0 bg-[radial-gradient(closest-side,rgb(214_179_106/.2),transparent)]" />
+            <div aria-hidden className="absolute inset-0 bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--color-gold)_20%,transparent),transparent)]" />
             <RingBust kind="ai" yaw={-0.5} active={active} className="relative h-full w-full" />
           </div>
           <h3 className="mt-6 text-center text-[clamp(1.7rem,5vw,4.4rem)] leading-none text-gold">AI АҚЫН</h3>

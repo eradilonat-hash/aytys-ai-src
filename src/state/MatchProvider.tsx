@@ -49,7 +49,7 @@ export function MatchProvider({ children }: { children: ReactNode }) {
       )
       show('ready')
       await shown
-      if (!controller.signal.aborted) dispatch({ type: 'reply', matchId: id, lines: reply.lines, warning: reply.warning, awaiting: aqyn.canJudge })
+      if (!controller.signal.aborted) dispatch({ type: 'reply', matchId: id, lines: reply.lines, warning: reply.warning, relevance: reply.relevance, awaiting: aqyn.canJudge })
     }
     ask().catch(() => {
       if (!controller.signal.aborted) dispatch({ type: 'fail', matchId: id })

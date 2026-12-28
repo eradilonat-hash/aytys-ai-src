@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CRITERIA, CRITERION_KEYS, MAX, withTotal, type Criterion, type Score } from '../../engine/aytys-judge.service'
+import { CRITERIA, CRITERION_KEYS, explainRound, explainTurn, MAX, withTotal, type Criterion, type Score } from '../../engine/aytys-judge.service'
 import type { Match, Side, Turn } from '../../lib/match'
 import { useMatch } from '../../state/MatchProvider'
 import { Sheet } from '../Sheet'
@@ -17,9 +17,19 @@ function Verse({ turn }: { turn: Turn }) {
   )
 }
 
+function Notes({ title, items }: { title: string; items: string[] }) {
+  return (
+    <div className="mt-4">
+      <h4 className="text-gold">{title}</h4>
+      <ul className="mt-1 space-y-1 leading-relaxed text-milk/85">{items.map((text) => <li key={text}>{text}</li>)}</ul>
+    </div>
+  )
+}
+
 function TurnReview({ turn, name }: { turn: Turn; name: string }) {
   const { evaluation: e, score, expert } = turn
   if (!e || !score) return null
+  const { good, tips } = explainTurn(turn.lines, e)
   return (
     <section className="border-t border-milk/10 py-6">
       <div className="mb-3 flex items-baseline justify-between gap-4">
@@ -27,7 +37,7 @@ function TurnReview({ turn, name }: { turn: Turn; name: string }) {
         <p className="font-display text-2xl tabular-nums">{score.total}<span className="text-base text-ash"> / 100</span></p>
       </div>
       <Verse turn={turn} />
-      {e.best !== null && <p className="mt-2 text-sm text-gold-lit">Ең жақсы тармақ: {e.best + 1}-тармақ</p>}
+      {good.length > 0 && <Notes title="Жақсы жері" items={good} />}
       {expert && <p className="mt-4 text-gold-lit">Бағаны қойған: {expert.by}</p>}
       <dl className="mt-4 space-y-3">
         {CRITERION_KEYS.map((key) => (
@@ -39,17 +49,13 @@ function TurnReview({ turn, name }: { turn: Turn; name: string }) {
       </dl>
       {turn.assisted && !expert && <p className="mt-3 text-sm text-ash">Үлгі шумақ қолданылды: жалпы ұпай 30%-ға кемітілді.</p>}
       {(e.weak || e.issues.length > 0) && (
-        <div className="mt-4">
-          <h4 className="text-gold">Әлсіз тұсы</h4>
-          <ul className="mt-1 space-y-1 text-sm leading-relaxed text-milk/80">
-            {[...new Set([...(e.weak && !e.issues.includes(e.weak.why) ? [`${e.weak.line + 1}-тармақ: ${e.weak.why}`] : []), ...e.issues])].map((text) => <li key={text}>{text}</li>)}
-          </ul>
-        </div>
+        <Notes title="Қатесі" items={[...new Set([...(e.weak && !e.issues.includes(e.weak.why) ? [`${e.weak.line + 1}-тармақ: ${e.weak.why}`] : []), ...e.issues])]} />
       )}
+      {tips.length > 0 && <Notes title="Қалай жақсартуға болады" items={tips} />}
       <p className="mt-4 text-sm leading-relaxed text-ash">
         {e.source === 'model'
           ? 'Ұйқас пен ырғақты өлшеуіш, қалған үш өлшемді тілдік модель бағалады. Модель де қателесуі мүмкін.'
-          : 'Ұйқас пен ырғақ өлшенді. Мағына, тапқырлық және дәлдік сөздік белгілерден шамаланды, сондықтан әрқайсысына 16-дан артық қойылмайды.'}
+          : `Ұйқас пен ырғақ өлшенді. Мағына, тапқырлық және дәлдік сөздік белгілерден шамаланды${e.heard ? ', дәлдігін шағын тілдік модель де тексерді' : ''}. Сондықтан әрқайсысына 16-дан артық қойылмайды.`}
         {' '}Өлшеудің сенімділігі: {CONFIDENCE[e.confidence]}.
       </p>
     </section>
@@ -111,6 +117,8 @@ export function RoundReview({ match, name, round, onClose }: { match: Match; nam
         <ExpertForm round={round} turns={{ human, ai }} onDone={() => setEditing(false)} />
       ) : (
         <>
+          <p className="border-l border-gold pl-5 font-display text-xl leading-snug">{explainRound(human.score!, ai.score!, name, human.assisted && !human.expert)}</p>
+          <div className="h-6" />
           <TurnReview turn={human} name={name} />
           <TurnReview turn={ai} name="AI ақын" />
           <div className="flex flex-wrap gap-3 border-t border-milk/10 pt-6">

@@ -34,6 +34,12 @@ const post = (url: string, body: object, signal: AbortSignal, timeout: number, a
 const isText = (value: unknown): value is string => typeof value === 'string'
 const isStage = (value: unknown): value is Stage => value === 'thinking' || value === 'checking' || value === 'revising'
 
+const numberOrNull = (value: unknown) => (typeof value === 'number' && Number.isFinite(value) ? value : null)
+const readRelevance = (value: unknown) => {
+  const { human, ai } = (value ?? {}) as { human?: unknown; ai?: unknown }
+  return { human: numberOrNull(human), ai: numberOrNull(ai) }
+}
+
 function isOpinion(value: unknown): value is ModelOpinion {
   const o = value as ModelOpinion | null
   return !!o && [o.meaning, o.wit, o.answer, o.bestLine, o.weakLine].every((n) => typeof n === 'number' && Number.isFinite(n))
@@ -62,11 +68,11 @@ export const createApiAqyn = (canJudge: boolean): AqynService => ({
     const body = { settings: { level, style, rounds }, topic: topicText(topic), topicChanged: suggested, round, history }
     const response = await post(URL, body, signal, TIMEOUT, 'application/x-ndjson')
     if (!response.ok || !response.body) throw new Error(`Aqyn API: ${response.status}`)
-    for await (const { stage, draft, lines, warning, issues } of readMessages(response)) {
+    for await (const { stage, draft, lines, warning, issues, relevance } of readMessages(response)) {
       if (isStage(stage)) onStage?.(stage)
       if (Array.isArray(draft) && draft.length <= 4 && draft.every(isText)) onDraft?.(draft)
       if (Array.isArray(lines) && lines.length === 4 && lines.every((l) => isText(l) && l.trim())) {
-        return { lines, warning: warning === true, issues: Array.isArray(issues) ? issues.filter(isText) : [] } satisfies AqynReply
+        return { lines, warning: warning === true, issues: Array.isArray(issues) ? issues.filter(isText) : [], relevance: readRelevance(relevance) } satisfies AqynReply
       }
     }
     throw new Error('Aqyn API: no stanza')

@@ -104,7 +104,7 @@ export function DuelHistory({ match, stage, draft, name, paused, onRecited, onRe
       tabIndex={0}
       role="log"
       aria-label="Айтыс барысы"
-      className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-3 [mask-image:linear-gradient(transparent,#000_1.5rem,#000_calc(100%-1rem),transparent)] [scrollbar-color:var(--color-gold-deep)_transparent] [scrollbar-width:thin] focus-visible:outline-offset-[-3px] sm:px-6"
+      className="@container relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-3 [mask-image:linear-gradient(transparent,#000_1.5rem,#000_calc(100%-1rem),transparent)] [scrollbar-color:var(--color-gold-deep)_transparent] [scrollbar-width:thin] focus-visible:outline-offset-[-3px] sm:px-6"
     >
       <div className="mx-auto flex min-h-full max-w-4xl flex-col justify-end gap-5 py-6">
         {!paused && match.turns.map((turn) => {

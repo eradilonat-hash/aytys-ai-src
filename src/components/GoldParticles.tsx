@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useCanvasLoop } from '../hooks/useCanvasLoop'
+import { inks, isLight } from '../lib/theme'
 
 interface Particle { angle: number; radius: number; speed: number; size: number; phase: number; vx: number; vy: number; x: number; y: number }
 
@@ -23,7 +24,9 @@ export function GoldParticles({ active = false, burst = 0, count = 70, className
     const e = energy.current
     const burstNow = kick.current === 1
     kick.current *= 0.9
-    ctx.globalCompositeOperation = 'lighter'
+    const { spark, sparkEnd } = inks()
+    // Ақ қағазда жарық қосылып көрінбейді: бөлшек сиядай түседі.
+    ctx.globalCompositeOperation = isLight() ? 'source-over' : 'lighter'
     for (const p of list.current) {
       p.angle += delta * p.speed * (1 + e * 7)
       if (burstNow) {
@@ -46,8 +49,8 @@ export function GoldParticles({ active = false, burst = 0, count = 70, className
       const alpha = (0.18 + 0.3 * (0.5 + 0.5 * Math.sin(time * 1.3 + p.phase))) * (1 + e * 1.1 + speed * 1.5)
       const r = p.size * (1 + speed * 0.8) * 3
       const glow = ctx.createRadialGradient(x, y, 0, x, y, r)
-      glow.addColorStop(0, `rgba(255,220,150,${Math.min(1, alpha)})`)
-      glow.addColorStop(1, 'rgba(214,160,80,0)')
+      glow.addColorStop(0, `rgba(${spark},${Math.min(1, alpha)})`)
+      glow.addColorStop(1, `rgba(${sparkEnd},0)`)
       ctx.fillStyle = glow
       ctx.fillRect(x - r, y - r, r * 2, r * 2)
     }

@@ -35,7 +35,7 @@ export function Hero() {
 
   return (
     <section ref={ref} className="relative h-svh max-h-[1080px] min-h-[620px] overflow-hidden">
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_60%_46%_at_50%_30%,rgb(214_179_106/.2),transparent_70%)] lg:bg-[radial-gradient(ellipse_40%_62%_at_74%_54%,rgb(214_179_106/.22),transparent_70%)]" />
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_60%_46%_at_50%_30%,color-mix(in_srgb,var(--color-gold)_20%,transparent),transparent_70%)] lg:bg-[radial-gradient(ellipse_40%_62%_at_74%_54%,color-mix(in_srgb,var(--color-gold)_22%,transparent),transparent_70%)]" />
       <motion.div aria-hidden style={{ y: ornamentY }} className="absolute inset-y-0 right-0 flex w-full items-center justify-center max-lg:-top-[38%] lg:w-[52%]">
         <motion.div initial={{ opacity: 0, scale: 0.86 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 2.6, ease }} className="shrink-0">
           <Medallion className="slow-spin size-[min(130vw,56rem)] text-gold/[0.13]" />

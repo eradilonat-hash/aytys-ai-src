@@ -64,7 +64,7 @@ export function MatchSettings({ initial, onStart }: { initial?: Settings; onStar
           event.preventDefault()
           if (ready) onStart(custom ? { ...settings, topic: { kind: 'custom', text: ownTopic.trim() } } : settings)
         }}
-        className="relative m-auto flex w-full max-w-[45rem] flex-col px-4 max-md:min-h-full md:rounded-[1.75rem] md:border md:border-milk/12 md:bg-graphite/92 md:px-10 md:shadow-[0_60px_140px_-40px_#000,inset_0_1px_0_rgb(243_238_227/.07)] md:backdrop-blur-xl"
+        className="relative m-auto flex w-full max-w-[45rem] flex-col px-4 max-md:min-h-full md:rounded-[1.75rem] md:border md:border-milk/12 md:bg-graphite/92 md:px-10 md:shadow-[0_60px_140px_-40px_var(--color-shade),inset_0_1px_0_color-mix(in_srgb,var(--color-milk)_7%,transparent)] md:backdrop-blur-xl"
       >
         <h2 className="pt-4 pb-3 text-3xl md:pt-8 md:pb-6 md:text-5xl">Айтысқа дайындал</h2>
 

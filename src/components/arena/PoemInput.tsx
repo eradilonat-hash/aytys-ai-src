@@ -2,10 +2,12 @@ import { CircleHelp, Lightbulb, SendHorizontal } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { topicName, type MatchSettings, type TopicChoice } from '../../lib/match'
 import { countSyllables, splitLines, validateVerse, type VerseIssue } from '../../lib/poetics'
+import { layVerse } from '../../lib/voice'
 import { GoldButton } from '../GoldButton'
 import { Sheet } from '../Sheet'
 import { HelpPanel } from './HelpPanel'
 import { TopicPicker } from './TopicPicker'
+import { MicButton, MicConsent, MicWave, useListening } from './VoiceInput'
 
 const LIMIT = 320
 const BEAT = 11
@@ -39,8 +41,20 @@ export function PoemInput({ myTurn, spoken, suggested, canSuggest, onSubmit, onS
     setText(value.split('\n').slice(0, 4).join('\n').slice(0, LIMIT))
     setIssue(null)
   }
+  // Дауыспен айтылған сөз бұрын жазылған тармақтардың соңынан жалғасады.
+  const typed = useRef<string[]>([])
+  const listening = useListening((spokenText) => change(layVerse(spokenText, typed.current).join('\n')))
+  const mic = { ...listening, toggle: () => {
+    if (!listening.active) {
+      const lines = splitLines(text)
+      typed.current = lines.length < 4 ? lines : []
+    }
+    listening.toggle()
+  } }
+
   const submit = () => {
     if (!myTurn) return
+    listening.stop()
     const problem = validateVerse(text, spoken)
     setIssue(problem)
     if (problem) return field.current?.focus()
@@ -54,6 +68,10 @@ export function PoemInput({ myTurn, spoken, suggested, canSuggest, onSubmit, onS
 
   const hint = issue
     ? ISSUES[issue]
+    : listening.active
+      ? 'Тыңдап тұрмын. Тоқтатқан соң мәтінді түзете аласың'
+    : listening.problem
+      ? listening.problem
     : suggested
       ? `Келесі тақырып: ${topicName(suggested)}`
       : myTurn ? (touch ? 'Төрт тармақ, әрқайсысы 11 буын' : 'Enter — жіберу, Shift + Enter — жаңа тармақ') : 'Ақын сөйлеп болғанша жауабыңды дайындай бер'
@@ -64,9 +82,10 @@ export function PoemInput({ myTurn, spoken, suggested, canSuggest, onSubmit, onS
         event.preventDefault()
         submit()
       }}
-      className={`relative z-10 shrink-0 border-t bg-graphite px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-[border-color,box-shadow] duration-700 md:px-6 md:pt-4 md:pb-5 ${myTurn ? 'border-gold/60 shadow-[0_-24px_70px_-30px_rgb(214_179_106/.55)]' : 'border-milk/10'}`}
+      className={`relative z-10 shrink-0 border-t bg-graphite px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-[border-color,box-shadow] duration-700 md:px-6 md:pt-4 md:pb-5 ${myTurn ? 'border-gold/60 shadow-[0_-24px_70px_-30px_color-mix(in_srgb,var(--color-gold)_55%,transparent)]' : 'border-milk/10'}`}
     >
       <div className="mx-auto max-w-4xl">
+        <MicWave on={listening.active} />
         <div className="flex gap-3 rounded-2xl border border-milk/14 bg-ink/70 px-4 py-2 transition-colors duration-300 focus-within:border-gold/70">
           <label htmlFor="poem" className="sr-only">Сенің шумағың</label>
           <textarea
@@ -101,23 +120,25 @@ export function PoemInput({ myTurn, spoken, suggested, canSuggest, onSubmit, onS
         </div>
 
         <div className="mt-2 flex items-center justify-between gap-4 text-sm">
-          <p id="poem-hint" role="status" className={`truncate ${issue ? 'whitespace-normal text-gold-lit' : 'text-ash'}`}>{hint}</p>
+          <p id="poem-hint" role="status" className={`truncate ${issue || listening.problem ? 'whitespace-normal text-gold-lit' : 'text-ash'}`}>{hint}</p>
           <p className="shrink-0 text-ash tabular-nums" aria-label={`${LIMIT} таңбаның ${text.length} қолданылды`}>{text.length} / {LIMIT}</p>
         </div>
 
         <div className="mt-2.5 flex items-center gap-1 md:gap-2">
+          <MicButton listening={mic} off={!myTurn} />
           <button type="button" disabled={!canSuggest} onClick={() => setSheet('topic')} className="flex min-h-12 items-center gap-2 rounded-full px-3 text-[0.95rem] whitespace-nowrap text-milk/85 transition-colors hover:bg-milk/6 hover:text-gold-lit disabled:opacity-35 md:px-4 md:text-base">
-            <Lightbulb className={`size-5 ${suggested ? 'fill-gold text-gold' : ''}`} aria-hidden /> Тақырып ұсыну
+            <Lightbulb className={`size-5 ${suggested ? 'fill-gold text-gold' : ''}`} aria-hidden /> <span>Тақырып<span className="max-sm:hidden lg:max-xl:hidden"> ұсыну</span></span>
           </button>
           <button type="button" onClick={() => setSheet('help')} className="flex min-h-12 items-center gap-2 rounded-full px-3 text-[0.95rem] text-milk/85 transition-colors hover:bg-milk/6 hover:text-gold-lit md:px-4 md:text-base">
             <CircleHelp className="size-5 max-sm:hidden" aria-hidden /> Көмек
           </button>
-          <GoldButton type="submit" disabled={!myTurn || !text.trim()} className="ml-auto !min-h-12 !px-5 !text-base md:!px-8">
+          <GoldButton type="submit" disabled={!myTurn || !text.trim()} className="ml-auto shrink-0 !min-h-12 !px-5 !text-base md:!px-8 lg:max-xl:!px-4">
             Жіберу <SendHorizontal className="size-4 shrink-0 max-sm:hidden" aria-hidden />
           </GoldButton>
         </div>
       </div>
 
+      <MicConsent listening={mic} />
       <Sheet open={sheet === 'topic'} onClose={() => setSheet(null)} title="Тақырып ұсыну">
         <TopicPicker current={suggested} onPick={(topic) => { onSuggest(topic); setSheet(null) }} />
       </Sheet>

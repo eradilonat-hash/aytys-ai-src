@@ -14,11 +14,15 @@ export interface AqynRequest {
 /** Сервердегі нақты кезең. Демо режимде тек «thinking» болады. */
 export type Stage = 'thinking' | 'checking' | 'revising' | 'ready'
 
+export type Relevance = Record<Side, number | null>
+
 export interface AqynReply {
   lines: string[]
   /** Қозғалтқыш шумақты талапқа жеткізе алмады. */
   warning: boolean
   issues?: string[]
+  /** Жергілікті модельдің екі шумақ та «жауап берді ме» деген пікірі. */
+  relevance?: Relevance
 }
 
 export type Opinions = Record<Side, ModelOpinion>

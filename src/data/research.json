@@ -1,0 +1,118 @@
+{
+ "createdAt": "2026-12-28T12:56:49.865Z",
+ "tasks": 60,
+ "answers": 180,
+ "max": 120,
+ "humanRatings": 0,
+ "systems": [
+  {
+   "system": "local",
+   "total": 43.4,
+   "criteria": {
+    "rhyme": 8.3,
+    "rhythm": 9.3,
+    "meaning": 6.7,
+    "wit": 4.8,
+    "naturalness": 7.3,
+    "answer": 7
+   },
+   "rhyme": 53.6,
+   "rhythm": 59.5,
+   "exact": 1.7,
+   "seconds": 9.8,
+   "median": 9.1,
+   "first": 9.8,
+   "failed": 0,
+   "categories": {
+    "mind": 44.3,
+    "humour": 42.3,
+    "philosophy": 42.4,
+    "accuracy": 41.4,
+    "context": 44.5,
+    "twist": 47
+   }
+  },
+  {
+   "system": "aytys-old",
+   "total": 51.4,
+   "criteria": {
+    "rhyme": 11.2,
+    "rhythm": 12,
+    "meaning": 7.3,
+    "wit": 5.4,
+    "naturalness": 7.7,
+    "answer": 7.8
+   },
+   "rhyme": 75.7,
+   "rhythm": 96.2,
+   "exact": 3.8,
+   "seconds": 34.6,
+   "median": 35.2,
+   "first": 9.8,
+   "failed": 0,
+   "categories": {
+    "mind": 49.8,
+    "humour": 47.5,
+    "philosophy": 50.4,
+    "accuracy": 49.3,
+    "context": 59.3,
+    "twist": 54.6
+   }
+  },
+  {
+   "system": "aytys",
+   "total": 59.6,
+   "criteria": {
+    "rhyme": 12.1,
+    "rhythm": 12.5,
+    "meaning": 8.8,
+    "wit": 7.4,
+    "naturalness": 8.7,
+    "answer": 10.2
+   },
+   "rhyme": 81,
+   "rhythm": 95.8,
+   "exact": 3.8,
+   "seconds": 65.8,
+   "median": 62.2,
+   "first": 24.2,
+   "failed": 0,
+   "categories": {
+    "mind": 60.3,
+    "humour": 55,
+    "philosophy": 66.3,
+    "accuracy": 63.6,
+    "context": 53.5,
+    "twist": 57
+   }
+  }
+ ],
+ "categories": {
+  "mind": 15,
+  "humour": 10,
+  "philosophy": 10,
+  "accuracy": 10,
+  "context": 10,
+  "twist": 5
+ },
+ "comparisons": [
+  {
+   "a": "aytys",
+   "b": "local",
+   "gap": 16.2,
+   "low": 12.1,
+   "high": 20.3,
+   "better": 49,
+   "worse": 10
+  },
+  {
+   "a": "aytys",
+   "b": "aytys-old",
+   "gap": 8.2,
+   "low": 4.5,
+   "high": 12.1,
+   "better": 38,
+   "worse": 22
+  }
+ ]
+}

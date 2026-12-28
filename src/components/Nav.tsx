@@ -1,4 +1,4 @@
-import { Menu, UserRound } from 'lucide-react'
+import { Menu, Moon, Sun, UserRound } from 'lucide-react'
 import { motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { useState } from 'react'
 import { useLocation } from 'react-router'
@@ -9,14 +9,15 @@ import { ProfileSheet } from './ProfileSheet'
 import { Sheet } from './Sheet'
 
 const LINKS = [
-  ['/', 'Басты бет'],
   ['/arena', 'Айтыс аренасы'],
+  ['/school', 'Ақын мектебі'],
+  ['/research', 'Зерттеу'],
   ['/about', 'Жоба туралы'],
 ] as const
 
 export function Nav() {
   const { pathname } = useLocation()
-  const { name } = useProfile()
+  const { name, theme, update } = useProfile()
   const { scrollY } = useScroll()
   const [solid, setSolid] = useState(false)
   const [sheet, setSheet] = useState<'menu' | 'profile' | null>(null)
@@ -30,7 +31,7 @@ export function Nav() {
           <Mark />
           <span className="font-display text-xl font-bold tracking-wide text-milk">AYTYS AI</span>
         </CurtainLink>
-        <ul className="hidden items-center gap-9 md:flex">
+        <ul className="hidden items-center gap-6 whitespace-nowrap lg:flex xl:gap-9">
           {LINKS.map(([to, label]) => (
             <li key={to}>
               <CurtainLink
@@ -44,11 +45,14 @@ export function Nav() {
           ))}
         </ul>
         <div className="flex items-center gap-1">
+          <button type="button" onClick={() => update({ theme: theme === 'light' ? 'dark' : 'light' })} aria-label={theme === 'light' ? 'Қараңғы тақырып' : 'Жарық тақырып'} title={theme === 'light' ? 'Қараңғы тақырып' : 'Жарық тақырып'} className="icon-btn">
+            {theme === 'light' ? <Moon className="size-5" aria-hidden /> : <Sun className="size-5" aria-hidden />}
+          </button>
           <button type="button" onClick={() => setSheet('profile')} className="flex min-h-11 max-w-44 items-center gap-2 rounded-full border border-milk/20 px-5 text-milk/90 transition-colors duration-300 hover:border-gold/70 hover:text-gold-lit">
             {name && <UserRound className="size-4 shrink-0 text-gold" aria-hidden />}
             <span className="truncate">{name || 'Кіру'}</span>
           </button>
-          <button type="button" onClick={() => setSheet('menu')} aria-label="Мәзір" className="icon-btn md:hidden"><Menu className="size-6" aria-hidden /></button>
+          <button type="button" onClick={() => setSheet('menu')} aria-label="Мәзір" className="icon-btn lg:hidden"><Menu className="size-6" aria-hidden /></button>
         </div>
       </nav>
       <ProfileSheet open={sheet === 'profile'} onClose={() => setSheet(null)} />

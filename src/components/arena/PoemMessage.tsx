@@ -3,7 +3,7 @@ import type { Turn } from '../../lib/match'
 import { CRITERIA, CRITERION_KEYS } from '../../engine/aytys-judge.service'
 import { VerseReveal } from '../VerseReveal'
 
-const VERSE = 'font-display text-[clamp(0.95rem,4.5vw,1.3rem)] leading-[1.6] sm:text-2xl md:text-[1.7rem] xl:text-[1.85rem]'
+const VERSE = 'font-display text-[clamp(0.95rem,4.5vw,1.3rem)] leading-[1.6] sm:text-2xl md:text-[1.7rem] lg:text-[clamp(1.15rem,3.6cqi,1.85rem)]'
 
 interface Props {
   turn: Turn

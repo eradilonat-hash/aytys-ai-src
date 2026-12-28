@@ -9,9 +9,28 @@
   --color-gold-deep: #8a6a30;
   --color-milk: #f3eee3;
   --color-ash: #9b978e;
+  --color-shade: #000;
+  --color-beam-gold: rgb(214 179 106 / 0.4);
+  --color-beam-milk: rgb(243 238 227 / 0.24);
   --font-display: 'Philosopher', Georgia, serif;
   --font-sans: 'Onest Variable', system-ui, sans-serif;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Жарық тақырып: қағаз түсі, қара сия, қою алтын. Атаулар рөлін сақтайды: ink — фон, milk — мәтін. */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-ink: #f7f1e4;
+  --color-graphite: #fffaf0;
+  --color-graphite-2: #ece2cd;
+  --color-gold: #85601d;
+  --color-gold-lit: #6b4a10;
+  --color-gold-deep: #b99656;
+  --color-milk: #211b12;
+  --color-ash: #655b4a;
+  --color-shade: rgb(90 66 24 / 0.45);
+  --color-beam-gold: rgb(255 226 150 / 0.95);
+  --color-beam-milk: rgb(255 255 255 / 0.95);
 }
 
 @layer base {
@@ -89,7 +108,7 @@
   border-radius: 999px;
   color: color-mix(in srgb, var(--color-milk) 75%, transparent);
   transition: background-color 0.3s, color 0.3s, scale 0.2s;
-  &:hover { background: rgb(243 238 227 / 0.07); color: var(--color-gold-lit); }
+  &:hover { background: color-mix(in srgb, var(--color-milk) 7%, transparent); color: var(--color-gold-lit); }
   &:active { scale: 0.9; }
 }
 

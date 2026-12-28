@@ -17,11 +17,11 @@ export function VsBadge({ className = '', pulse }: { className?: string; pulse: 
       transition={{ type: 'spring', stiffness: 220, damping: 14 }}
     >
       <svg viewBox="-60 -34 120 68" className="h-full" fill="none" stroke="currentColor" strokeLinecap="round">
-        <path d="M0-30 30 0 0 30-30 0Z" fill="#080909" strokeWidth="1.2" />
+        <path d="M0-30 30 0 0 30-30 0Z" fill="var(--color-ink)" strokeWidth="1.2" />
         <path d="M0-24 24 0 0 24-24 0Z" strokeWidth=".6" opacity=".6" />
         <path d={horn} transform="translate(-31 0) rotate(-90)" strokeWidth="1.2" />
         <path d={horn} transform="translate(31 0) rotate(90)" strokeWidth="1.2" />
-        <text textAnchor="middle" y="6.5" fontSize="19" fill="#f3dca4" stroke="none" fontStyle="italic" style={{ fontFamily: 'var(--font-display)' }}>VS</text>
+        <text textAnchor="middle" y="6.5" fontSize="19" fill="var(--color-gold-lit)" stroke="none" fontStyle="italic" style={{ fontFamily: 'var(--font-display)' }}>VS</text>
       </svg>
     </motion.div>
   )
@@ -32,7 +32,7 @@ export function TurnString({ side }: { side: Side }) {
   return (
     <div aria-hidden className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 border-y border-gold/30">
       <motion.span
-        className="absolute top-1/2 h-2.5 w-14 -translate-1/2 rounded-full bg-gradient-to-r from-transparent via-gold-lit to-transparent shadow-[0_0_26px_4px_rgb(243_220_164/.5)]"
+        className="absolute top-1/2 h-2.5 w-14 -translate-1/2 rounded-full bg-gradient-to-r from-transparent via-gold-lit to-transparent shadow-[0_0_26px_4px_color-mix(in_srgb,var(--color-gold-lit)_50%,transparent)]"
         initial={false}
         animate={{ left: side === 'human' ? '7%' : '93%' }}
         transition={{ type: 'spring', stiffness: 60, damping: 15 }}
@@ -56,12 +56,12 @@ export function DuelTrack({ side, round, total, pulse }: TrackProps) {
   )
 }
 
-function MiniFighter({ kind, name, status, active, thinking }: { kind: Side; name: string; status: string; active: boolean; thinking?: boolean }) {
+function MiniFighter({ kind, name, status, active, thinking, speaking }: { kind: Side; name: string; status: string; active: boolean; thinking?: boolean; speaking?: boolean }) {
   const ai = kind === 'ai'
   return (
     <div className={`flex min-w-0 flex-col items-center text-center sm:gap-3 ${ai ? 'sm:flex-row-reverse sm:text-right' : 'sm:flex-row sm:text-left'}`}>
       <div className={`short:hidden h-13 w-20 shrink-0 transition-opacity sm:h-16 duration-500 ${active ? '' : 'opacity-50'}`}>
-        <RingBust kind={kind} rings={26} zoom={1.15} yaw={ai ? -0.4 : 0.4} active={thinking} className="h-full w-full" />
+        <RingBust kind={kind} rings={26} zoom={1.15} yaw={ai ? -0.4 : 0.4} active={thinking} speaking={speaking} className="h-full w-full" />
       </div>
       <div className="w-full min-w-0 sm:w-auto">
         <p className={`truncate font-display text-lg leading-tight ${ai ? 'text-gold' : ''}`}>{name}</p>
@@ -72,8 +72,8 @@ function MiniFighter({ kind, name, status, active, thinking }: { kind: Side; nam
 }
 
 /** Телефон мен планшеттегі ықшам блок: екі қатысушы, есеп және раунд. */
-export function CompactVersus({ side, round, total, name, humanStatus, aiStatus, thinking, score }: TrackProps & {
-  name: string; humanStatus: string; aiStatus: string; thinking: boolean; score: { human: number; ai: number }
+export function CompactVersus({ side, round, total, name, humanStatus, aiStatus, thinking, speaking, score }: TrackProps & {
+  name: string; humanStatus: string; aiStatus: string; thinking: boolean; speaking: boolean; score: { human: number; ai: number }
 }) {
   return (
     <div className="relative shrink-0 border-b border-milk/10 bg-graphite/70 px-3 pt-2 pb-3 lg:hidden">
@@ -85,7 +85,7 @@ export function CompactVersus({ side, round, total, name, humanStatus, aiStatus,
           </p>
           <p className="mt-1 text-[0.8rem] whitespace-nowrap text-ash">{round}-раунд / {total}</p>
         </div>
-        <MiniFighter kind="ai" name="AI АҚЫН" status={aiStatus} active={side === 'ai'} thinking={thinking} />
+        <MiniFighter kind="ai" name="AI АҚЫН" status={aiStatus} active={side === 'ai'} thinking={thinking} speaking={speaking} />
       </div>
       <div className="absolute inset-x-0 bottom-0"><TurnString side={side} /></div>
     </div>

@@ -4,13 +4,22 @@ import { emitPluck } from './pluck'
 let ctx: AudioContext | null = null
 let output: AudioNode | null = null
 let analyser: AnalyserNode | null = null
+let master: GainNode | null = null
+let volume = 0.7
+
+/** 0..1. Ойнап тұрған әуенге де бірден әсер етеді. */
+export function setVolume(value: number) {
+  volume = Math.min(1, Math.max(0, value))
+  if (master && ctx) master.gain.setTargetAtTime(volume * LOUDEST, ctx.currentTime, 0.03)
+}
+const LOUDEST = 0.8
 const cache = new Map<number, AudioBuffer>()
 
 function setup() {
   if (!ctx) {
     ctx = new AudioContext()
-    const master = ctx.createGain()
-    master.gain.value = 0.55
+    master = ctx.createGain()
+    master.gain.value = volume * LOUDEST
     const body = ctx.createBiquadFilter()
     body.type = 'peaking'
     body.frequency.value = 260
@@ -95,16 +104,73 @@ export function playAccompaniment(seconds: number, onEnd: () => void) {
     // Дыбыссыз да мәтін оқыла береді.
   }
   timers.push(window.setTimeout(onEnd, seconds * 1000 + 600))
-  return () => {
-    timers.forEach(clearTimeout)
-    sources.forEach((s) => {
-      try {
-        s.stop()
-      } catch {
-        /* әлі басталмаған */
-      }
-    })
+  return () => halt(sources, timers)
+}
+
+function halt(sources: AudioScheduledSourceNode[], timers: number[]) {
+  timers.forEach(clearTimeout)
+  sources.forEach((s) => {
+    try {
+      s.stop()
+    } catch {
+      /* әлі басталмаған */
+    }
+  })
+}
+
+/** Әуеннің бір нотасы: дыбыс биіктігі, басталу сәті (секунд), күші. */
+type Note = [pitch: number, at: number, gain: number]
+
+/** Өзіміз жазған қысқа қайырымдар. Халық күйінің көшірмесі емес. */
+const PHRASES = {
+  /** Айтыс алдындағы кіріспе: төменнен өрлеп, шабысқа шығады. */
+  intro: [[50, 0, 0.8], [57, 0.02, 0.6], [57, 0.32, 0.5], [60, 0.5, 0.6], [62, 0.68, 0.7], [62, 0.98, 0.5], [65, 1.12, 0.65], [67, 1.26, 0.75], [65, 1.48, 0.55], [62, 1.62, 0.65], [50, 1.9, 0.7], [62, 1.92, 0.8]],
+  /** Раунд аралығы. */
+  turn: [[62, 0, 0.55], [60, 0.16, 0.5], [57, 0.32, 0.55], [50, 0.56, 0.6], [57, 0.58, 0.5]],
+  win: [[50, 0, 0.8], [62, 0.02, 0.8], [65, 0.18, 0.7], [67, 0.34, 0.75], [69, 0.5, 0.8], [67, 0.74, 0.6], [69, 0.88, 0.75], [74, 1.04, 0.9], [50, 1.4, 0.8], [62, 1.42, 0.7], [74, 1.44, 0.8]],
+  end: [[62, 0, 0.6], [60, 0.24, 0.55], [57, 0.48, 0.55], [55, 0.76, 0.5], [50, 1.08, 0.7], [57, 1.1, 0.5]],
+} satisfies Record<string, Note[]>
+
+/** Қысқа қайырым ойнайды. Тоқтататын функция қайтарады. */
+export function playPhrase(name: keyof typeof PHRASES) {
+  const sources: AudioScheduledSourceNode[] = []
+  const timers: number[] = []
+  try {
+    const audio = setup()
+    const start = audio.currentTime + 0.05
+    for (const [note, at, gain] of PHRASES[name]) {
+      pluckAt(audio, note, start + at, gain, sources)
+      timers.push(window.setTimeout(() => emitPluck(gain * 0.7), at * 1000 + 50))
+    }
+  } catch {
+    // Дыбыс құрылғысы жоқ.
   }
+  return () => halt(sources, timers)
+}
+
+/** Ақын сөйлегенде баяу, тыныш сүйемел: тоқтатылғанша қайталанады. */
+export function startBacking() {
+  const sources: AudioScheduledSourceNode[] = []
+  const timers: number[] = []
+  let bar = 0
+  const loop = () => {
+    try {
+      const audio = setup()
+      const start = audio.currentTime + 0.05
+      const note = MELODY[bar % MELODY.length]
+      pluckAt(audio, OPEN.low, start, 0.16, sources)
+      pluckAt(audio, note, start + 0.012, 0.15, sources)
+      pluckAt(audio, note, start + 0.42, 0.09, sources)
+      sources.splice(0, Math.max(0, sources.length - 12))
+      emitPluck(0.25)
+    } catch {
+      return
+    }
+    bar++
+    timers[0] = window.setTimeout(loop, 700)
+  }
+  loop()
+  return () => halt(sources, timers)
 }
 
 const samples = new Uint8Array(1024)

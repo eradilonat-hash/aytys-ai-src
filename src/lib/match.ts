@@ -1,5 +1,5 @@
 import { SAMPLES, TOPICS, type Level, type Style, type TopicId } from '../data/verses'
-import { CRITERION_KEYS, judgeByRules, withOpinion, type Criterion, type Evaluation, type ModelOpinion, type Score } from '../engine/aytys-judge.service'
+import { CRITERION_KEYS, judgeByRules, withOpinion, withRelevance, type Criterion, type Evaluation, type ModelOpinion, type Score } from '../engine/aytys-judge.service'
 import { sameVerse, words } from './poetics'
 
 /** Айтыстың ережесі: таза функциялар, интерфейс пен желіге тәуелсіз. */
@@ -58,7 +58,7 @@ export interface Match {
 export type MatchAction =
   | { type: 'start'; id: string; settings: MatchSettings }
   | { type: 'submit'; lines: string[] }
-  | { type: 'reply'; matchId: string; lines: string[]; warning?: boolean; awaiting?: boolean }
+  | { type: 'reply'; matchId: string; lines: string[]; warning?: boolean; relevance?: Record<Side, number | null>; awaiting?: boolean }
   | { type: 'opinion'; matchId: string; round: number; opinions: Record<Side, ModelOpinion> | null }
   | { type: 'expert'; round: number; by: string; scores: Record<Side, Score> | null }
   | { type: 'fail'; matchId: string }
@@ -156,8 +156,9 @@ export function matchReducer(match: Match | null, action: MatchAction): Match | 
       const last = match.turns.at(-1)
       const base = { id: match.turns.length, side: 'ai' as const, lines: action.lines, warning: action.warning }
       if (!last) return { ...match, status: 'reciting', turns: [{ ...base, round: 0 }] }
-      const turn: Turn = { ...base, round: last.round, evaluation: judge(match, 'ai', action.lines) }
-      return { ...settle(match, [...match.turns, turn]), status: 'reciting', suggested: null, awaiting: action.awaiting }
+      const turn: Turn = { ...base, round: last.round, evaluation: withRelevance(judge(match, 'ai', action.lines), action.relevance?.ai) }
+      const heard = match.turns.map((t) => (t === last && t.evaluation ? { ...t, evaluation: withRelevance(t.evaluation, action.relevance?.human) } : t))
+      return { ...settle(match, [...heard, turn]), status: 'reciting', suggested: null, awaiting: action.awaiting }
     }
     case 'opinion': {
       if (!match.awaiting || match.id !== action.matchId || match.turns.at(-1)?.round !== action.round) return match

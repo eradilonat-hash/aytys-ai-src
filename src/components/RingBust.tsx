@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { useCanvasLoop } from '../hooks/useCanvasLoop'
 import { hornPoints } from '../lib/ornament'
+import { onPluck } from '../lib/pluck'
+import { inks } from '../lib/theme'
 
 type Kind = 'human' | 'ai'
 interface Ring { y: number; rx: number; rz: number }
@@ -52,15 +54,19 @@ function face(y: number, a: number) {
   )
 }
 
-const PALETTE = { human: '243,238,227', ai: '224,186,108' }
 const STEPS = 72
 
-export function RingBust({ kind, active = false, yaw = 0, className = '', rings = 74, zoom = 1 }: {
-  kind: Kind; active?: boolean; yaw?: number; className?: string; rings?: number; zoom?: number
+export function RingBust({ kind, active = false, speaking = false, yaw = 0, className = '', rings = 74, zoom = 1 }: {
+  kind: Kind; active?: boolean; /** Өлең айтып тұр: ерні қимылдап, басы ырғаққа изеледі. */ speaking?: boolean; yaw?: number; className?: string; rings?: number; zoom?: number
 }) {
   const shape = useRef<Ring[]>([])
   const excitement = useRef(0)
   const activeRef = useRef(active)
+  const speakingRef = useRef(speaking)
+  const voice = useRef(0)
+  const beat = useRef(0)
+  useEffect(() => void (speakingRef.current = speaking), [speaking])
+  useEffect(() => onPluck((s) => void (beat.current = Math.min(1, beat.current + s * 0.6))), [])
   useEffect(() => {
     activeRef.current = active
   }, [active])
@@ -70,10 +76,17 @@ export function RingBust({ kind, active = false, yaw = 0, className = '', rings 
     excitement.current += ((activeRef.current ? 1 : 0) - excitement.current) * Math.min(1, delta * 3)
     const e = excitement.current
     const scale = Math.min(w / 1.45, h / 1.36) * zoom
-    const turn = yaw + Math.sin(time * 0.45 + (kind === 'ai' ? 1.5 : 0)) * 0.16
+    voice.current += ((speakingRef.current ? 1 : 0) - voice.current) * Math.min(1, delta * 5)
+    beat.current *= Math.exp(-delta * 4)
+    const v = voice.current
+    // Буынға ұқсас біркелкі емес қимыл: ауыз ашылып-жабылады.
+    const mouth = v * Math.max(0, 0.5 + 0.5 * Math.sin(time * 11) * Math.sin(time * 4.3 + 1))
+    const nod = v * (0.012 * Math.sin(time * 2.2) + beat.current * 0.018)
+    const colors = inks()
+    const turn = yaw + v * Math.sin(time * 0.9) * 0.1 + Math.sin(time * 0.45 + (kind === 'ai' ? 1.5 : 0)) * 0.16
     const tilt = 0.24
     const baseY = h * 0.97 - scale * 0.06
-    const tint = PALETTE[kind]
+    const tint = colors[kind]
     const breath = 1 + Math.sin(time * (1.1 + e * 3)) * (0.004 + e * 0.012)
 
     const project = (ring: Ring, a: number, lift = 0): [number, number, number] => {
@@ -81,12 +94,12 @@ export function RingBust({ kind, active = false, yaw = 0, className = '', rings 
       const wave = 0.0035 * Math.sin(a * 5 + ring.y * 40 + time * 1.4)
       const radius = (1 + lift) * swell * breath
       const x0 = ring.rx * Math.sin(a) * radius
-      const z0 = (ring.rz * Math.cos(a) + face(ring.y, a) * 1.5) * radius
+      const z0 = (ring.rz * Math.cos(a) + (face(ring.y, a) - mouth * 0.055 * bell(ring.y, 0.39, 0.016) * bell(a, 0, 0.24)) * 1.5) * radius
       // Айыр қалпақтың қайырмасы: алды-артында биік, екі жанында ойық.
       const brim = kind === 'ai' && !lift && ring.y > 0.6 && ring.y <= BRIM_TOP ? ((ring.y - 0.6) / 0.1) * 0.026 * Math.cos(a * 2) : 0
       const x = x0 * Math.cos(turn) + z0 * Math.sin(turn)
       const z = -x0 * Math.sin(turn) + z0 * Math.cos(turn)
-      return [w / 2 + x * scale, baseY - (ring.y + wave + brim) * scale + z * tilt * scale, z]
+      return [w / 2 + x * scale, baseY - (ring.y + wave + brim - (ring.y > 0.3 ? nod : 0)) * scale + z * tilt * scale, z]
     }
 
     const scan = (time * (0.22 + e * 0.5)) % 1.4
@@ -97,7 +110,7 @@ export function RingBust({ kind, active = false, yaw = 0, className = '', rings 
       ctx.beginPath()
       points.forEach(([x, y]) => ctx.lineTo(x, y))
       ctx.closePath()
-      ctx.fillStyle = kind === 'ai' ? 'rgba(12,11,9,.93)' : 'rgba(10,11,11,.93)'
+      ctx.fillStyle = `rgba(${colors.body},.93)`
       ctx.fill()
       const sweep = kind === 'ai' ? bell(ring.y, scan, 0.07) : bell(ring.y, scan, 0.05) * 0.4
       const fade = Math.min(1, ring.y / 0.16 + 0.04)
@@ -122,7 +135,7 @@ export function RingBust({ kind, active = false, yaw = 0, className = '', rings 
           const [sx, sy] = project(ring, center + (px * 0.01) / Math.max(ring.rx, 0.1), 0.02)
           ctx.lineTo(sx, sy)
         }
-        ctx.strokeStyle = `rgba(${kind === 'ai' ? '255,226,164' : tint},${kind === 'ai' ? 0.95 : 0.8})`
+        ctx.strokeStyle = `rgba(${kind === 'ai' ? colors.horn : tint},${kind === 'ai' ? 0.95 : 0.8})`
         ctx.lineWidth = Math.max(1.2, scale * 0.0045)
         ctx.lineCap = 'round'
         ctx.stroke()
@@ -144,7 +157,7 @@ export function RingBust({ kind, active = false, yaw = 0, className = '', rings 
           const [sx, sy] = project(ringAt(shape.current, y), seam, 0.02)
           ctx.lineTo(sx, sy)
         }
-        ctx.strokeStyle = 'rgba(255,226,164,.85)'
+        ctx.strokeStyle = `rgba(${colors.horn},.85)`
         ctx.lineWidth = Math.max(1.2, scale * 0.0045)
         ctx.stroke()
       }

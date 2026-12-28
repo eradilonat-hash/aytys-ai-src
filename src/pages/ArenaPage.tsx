@@ -17,7 +17,8 @@ import { Medallion } from '../components/Ornament'
 import { ProfileSheet } from '../components/ProfileSheet'
 import { useVisualViewport } from '../hooks/useVisualViewport'
 import { STYLES } from '../data/verses'
-import { strum } from '../lib/audio'
+import { playPhrase, startBacking, strum } from '../lib/audio'
+import { findSpeaker, speak } from '../lib/voice'
 import { currentRound, tally, topicName, visibleResults, type Match, type MatchSettings as Settings } from '../lib/match'
 import { useMatch } from '../state/MatchProvider'
 import { useProfile } from '../state/ProfileProvider'
@@ -32,7 +33,7 @@ const HUMAN_STATUS = {
 
 function Duel({ match, onResults }: { match: Match; onResults: () => void }) {
   const { dispatch, stage, draft } = useMatch()
-  const { displayName, sound, effects } = useProfile()
+  const { displayName, sound, effects, voice, volume } = useProfile()
   const { status, settings } = match
   const [intro, setIntro] = useState(match.turns.length === 0)
   useEffect(() => {
@@ -46,8 +47,42 @@ function Duel({ match, onResults }: { match: Match; onResults: () => void }) {
   useEffect(() => {
     const changed = previous.current !== status
     previous.current = status
-    if (changed && sound && (status === 'reciting' || status === 'human')) strum(status === 'human' ? 62 : 57)
+    if (!changed || !sound) return
+    if (status === 'reciting') return startBacking()
+    // Раунд біткен соң қысқа қайырым, кіріспеден кейін бір-ақ шертім.
+    if (status === 'human') return match.results.length ? playPhrase('turn') : strum(62)
+    // Раунд саны тек күймен бірге тексеріледі.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status, sound])
+  useEffect(() => {
+    if (intro && sound) return playPhrase('intro')
+    // Кіріспе бір-ақ рет ойналады.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // Мәтін мен дауыс қатар жүреді, кезек екеуі де біткенде ауысады.
+  const pending = useRef({ text: false, voice: false })
+  const settle = useCallback(() => {
+    if (!pending.current.text && !pending.current.voice) dispatch({ type: 'recited' })
+  }, [dispatch])
+  const lastTurn = match.turns.at(-1)
+  useEffect(() => {
+    if (status !== 'reciting' || !lastTurn || intro) return
+    pending.current = { text: true, voice: voice }
+    if (!voice) return
+    const controller = new AbortController()
+    void findSpeaker()
+      .then((speaker) => (speaker ? speak(lastTurn.lines, { signal: controller.signal, volume: Math.max(0.3, volume) }) : undefined))
+      .catch(() => {})
+      .finally(() => {
+        if (controller.signal.aborted) return
+        pending.current.voice = false
+        settle()
+      })
+    return () => controller.abort()
+    // Дауыс әр шумаққа бір рет қосылады.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [status, lastTurn?.id, intro, voice])
 
   const finished = status === 'finished'
   useEffect(() => {
@@ -56,7 +91,10 @@ function Duel({ match, onResults }: { match: Match; onResults: () => void }) {
     return () => clearTimeout(timer)
   }, [finished, onResults])
 
-  const recited = useCallback(() => dispatch({ type: 'recited' }), [dispatch])
+  const recited = useCallback(() => {
+    pending.current.text = false
+    settle()
+  }, [settle])
   const round = currentRound(match)
   const score = tally(visibleResults(match))
   const side = status === 'human' ? 'human' : 'ai'
@@ -65,7 +103,7 @@ function Duel({ match, onResults }: { match: Match; onResults: () => void }) {
 
   return (
     <motion.main exit={{ opacity: 0 }} transition={{ duration: 0.4 }} className="relative flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-[minmax(13rem,17rem)_minmax(0,1fr)_minmax(13rem,17rem)]">
-      <CompactVersus {...track} name={displayName} humanStatus={HUMAN_STATUS[status]} aiStatus={AI_STATUS[status]} thinking={thinking} score={score} />
+      <CompactVersus {...track} name={displayName} humanStatus={HUMAN_STATUS[status]} aiStatus={AI_STATUS[status]} thinking={thinking} speaking={status === 'reciting' && !intro} score={score} />
       <PlayerCard name={displayName} status={HUMAN_STATUS[status]} active={side === 'human'} wins={score.human} total={settings.rounds} />
       <section aria-label="Айтыс" className="relative flex min-h-0 flex-1 flex-col lg:border-x lg:border-milk/10 lg:bg-graphite/40">
         <div aria-hidden className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
@@ -91,7 +129,7 @@ function Duel({ match, onResults }: { match: Match; onResults: () => void }) {
           />
         )}
       </section>
-      <AiOpponentCard status={AI_STATUS[status]} active={side === 'ai'} thinking={thinking} wins={score.ai} total={settings.rounds} />
+      <AiOpponentCard status={AI_STATUS[status]} active={side === 'ai'} thinking={thinking} speaking={status === 'reciting' && !intro} wins={score.ai} total={settings.rounds} />
       <AnimatePresence>
         {intro && <ArenaIntro name={displayName} detail={`${topicName(settings.topic)}, ${STYLES[settings.style].name.toLowerCase()}, ${settings.rounds} раунд`} />}
       </AnimatePresence>

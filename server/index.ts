@@ -5,6 +5,7 @@ import { BENCH_ROUTE, handleBench } from './benchmark.service.ts'
 import { env } from './env.ts'
 import { handleAqyn, ROUTE } from './handler.ts'
 import { getPoet } from './provider.ts'
+import { handleVoice, VOICE_ROUTE } from './voice.service.ts'
 
 /** Готовый сайт из dist/ и API акына на одном адресе. */
 const DIST = resolve('dist')
@@ -30,6 +31,8 @@ const server = createServer((req, res) => {
     return
   }
   if (pathname === ROUTE || pathname === `${ROUTE}/judge`) return void handleAqyn(req, res)
+
+  if (pathname === VOICE_ROUTE) return void handleVoice(req, res)
 
   if (pathname.startsWith(BENCH_ROUTE)) return void handleBench(req, res)
 

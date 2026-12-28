@@ -20,7 +20,7 @@ function SyllableVisual({ on }: VisualProps) {
             width="20"
             height="3"
             rx="1.5"
-            fill={col === 10 && row !== 2 ? '#f3dca4' : '#f3eee3'}
+            fill={col === 10 && row !== 2 ? 'var(--color-gold-lit)' : 'var(--color-milk)'}
             initial={false}
             animate={{ opacity: on ? 0.95 : 0.16, scaleX: on ? 1 : 0.35 }}
             transition={{ duration: 0.35, delay: on ? i * 0.022 : 0 }}
@@ -46,7 +46,7 @@ function RhymeVisual({ on }: VisualProps) {
           fontSize="24"
           style={{ fontFamily: 'var(--font-display)' }}
           initial={false}
-          animate={{ fill: on && i !== 2 ? '#f3dca4' : '#9b978e' }}
+          animate={{ fill: on && i !== 2 ? 'var(--color-gold-lit)' : 'var(--color-ash)' }}
           transition={{ duration: 0.5, delay: on ? i * 0.12 : 0 }}
         >
           {word}
@@ -57,7 +57,7 @@ function RhymeVisual({ on }: VisualProps) {
           key={bulge}
           d={`M198 ${rows[a]}C${198 + bulge} ${rows[a]} ${198 + bulge} ${rows[b]} 198 ${rows[b]}`}
           fill="none"
-          stroke="#d6b36a"
+          stroke="var(--color-gold)"
           strokeWidth="1.5"
           initial={false}
           animate={{ pathLength: on ? 1 : 0.02, opacity: on ? 1 : 0 }}
@@ -77,10 +77,10 @@ function JudgeVisual({ on }: VisualProps) {
         const y = 44 + i * 54
         return (
           <g key={label}>
-            <text x="8" y={y - 13} fontSize="15" fill="#9b978e">{label}</text>
-            <path d={`M8 ${y}H312`} stroke="#f3eee3" strokeOpacity=".18" />
-            <motion.path d={`M8 ${y}H${to}`} stroke="#d6b36a" strokeWidth="1.5" initial={false} animate={{ pathLength: on ? 1 : 0.1 }} transition={{ duration: 1, delay: i * 0.1, ease: EASE }} />
-            <motion.circle cy={y} r="6" fill="#f3dca4" initial={false} animate={{ cx: on ? to : 30 }} transition={{ duration: 1, delay: i * 0.1, ease: EASE }} />
+            <text x="8" y={y - 13} fontSize="15" fill="var(--color-ash)">{label}</text>
+            <path d={`M8 ${y}H312`} stroke="var(--color-milk)" strokeOpacity=".18" />
+            <motion.path d={`M8 ${y}H${to}`} stroke="var(--color-gold)" strokeWidth="1.5" initial={false} animate={{ pathLength: on ? 1 : 0.1 }} transition={{ duration: 1, delay: i * 0.1, ease: EASE }} />
+            <motion.circle cy={y} r="6" fill="var(--color-gold-lit)" initial={false} animate={{ cx: on ? to : 30 }} transition={{ duration: 1, delay: i * 0.1, ease: EASE }} />
           </g>
         )
       })}
@@ -114,7 +114,7 @@ function StepPanel({ step, open, onOpen }: { step: (typeof STEPS)[number]; open:
       className={`group relative flex min-w-0 flex-col justify-between overflow-hidden border-milk/10 px-1 py-9 transition-[flex-grow] duration-1000 ease-out-expo max-lg:border-t lg:h-[34rem] lg:basis-0 lg:border-l lg:px-9 lg:py-8 lg:last:border-r ${on ? 'lg:grow-[1.55]' : 'lg:grow'}`}
     >
       <div ref={light} aria-hidden className="pointer-events-none absolute left-0 top-0 opacity-0 transition-opacity duration-700 lg:group-hover:opacity-100">
-        <div className="size-[34rem] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgb(214_179_106/.15),transparent)]" />
+        <div className="size-[34rem] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--color-gold)_15%,transparent),transparent)]" />
       </div>
       <div className="relative flex items-start justify-between gap-4 lg:block">
         <span className={`font-display text-6xl leading-none transition-colors duration-700 lg:text-8xl ${on ? 'text-gold' : 'text-milk/20'}`}>{step.number}</span>

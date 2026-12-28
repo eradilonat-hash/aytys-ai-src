@@ -7,12 +7,16 @@ import { AboutPage } from './pages/AboutPage'
 import { BenchPage } from './pages/BenchPage'
 import { ArenaPage } from './pages/ArenaPage'
 import { LandingPage } from './pages/LandingPage'
+import { ResearchPage } from './pages/ResearchPage'
+import { SchoolPage } from './pages/SchoolPage'
 import { MatchProvider } from './state/MatchProvider'
 import { ProfileProvider } from './state/ProfileProvider'
 
 const TITLES: Record<string, string> = {
   '/': 'AYTYS AI — жасанды интеллектпен айтыс',
   '/arena': 'Айтыс аренасы — AYTYS AI',
+  '/school': 'Ақын мектебі — AYTYS AI',
+  '/research': 'Зерттеу — AYTYS AI',
   '/bench': 'Салыстыру — AYTYS AI',
   '/about': 'Жоба туралы — AYTYS AI',
 }
@@ -28,6 +32,8 @@ function Pages() {
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/arena" element={<ArenaPage />} />
+        <Route path="/school" element={<SchoolPage />} />
+        <Route path="/research" element={<ResearchPage />} />
         <Route path="/bench" element={<BenchPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

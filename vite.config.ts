@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { viteSingleFile } from 'vite-plugin-singlefile'
 import { BENCH_ROUTE, handleBench } from './server/benchmark.service.ts'
 import { handleAqyn, ROUTE } from './server/handler.ts'
+import { handleVoice, VOICE_ROUTE } from './server/voice.service.ts'
 
 /** В разработке API акына отвечает на том же адресе, что и сайт. */
 const aqynApi = (): Plugin => ({
@@ -11,6 +12,7 @@ const aqynApi = (): Plugin => ({
   configureServer(server) {
     server.middlewares.use(ROUTE, (req, res) => void handleAqyn(req, res))
     server.middlewares.use(BENCH_ROUTE, (req, res) => void handleBench(req, res))
+    server.middlewares.use(VOICE_ROUTE, (req, res) => void handleVoice(req, res))
   },
 })
 

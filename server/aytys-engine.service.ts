@@ -60,6 +60,8 @@ export interface Reply {
   analysis: { attack: string; tone: string; plan: string } | null
   /** Насколько модель уверена, что стих отвечает на выпад. Есть только у локальной модели. */
   relevance?: number | null
+  /** То же самое о стихе игрока: обоих судят одним вопросом. */
+  heardRelevance?: number | null
   /** Сколько доводов пришлось попробовать. */
   plans?: number
 }
@@ -261,6 +263,8 @@ async function composeLocally(poet: LocalPoet, payload: AqynPayload, options: Co
   const plans = await makePlans(poet, payload, stop)
   const last = payload.history.at(-1)
   let calls = last ? VARIANTS : 0
+  const earlier = payload.history.at(-2)
+  let heardRelevance: number | null = null
   let best: Reply | null = null
   const queue = plans.length ? plans : [null]
   for (const [i, plan] of queue.entries()) {
@@ -271,8 +275,15 @@ async function composeLocally(poet: LocalPoet, payload: AqynPayload, options: Co
       let relevance: number | null = null
       if (last) {
         options.onStage?.('checking')
-        calls++
-        relevance = await poet.confirm(relevanceQuestion(last.lines, reply.lines), stop)
+        const judgeHuman = !i && earlier
+        calls += judgeHuman ? 2 : 1
+        const [own, human]: (number | null)[] = await Promise.all([
+          poet.confirm(relevanceQuestion(last.lines, reply.lines), stop),
+          // Оценка игрока вспомогательная: её сбой не должен ломать ответ.
+          judgeHuman ? poet.confirm(relevanceQuestion(earlier.lines, last.lines), stop).catch(() => null) : heardRelevance,
+        ])
+        relevance = own
+        heardRelevance = human
       }
       const off = relevance !== null && relevance < RELEVANT
       const quality = off && !reply.quality.issues.some((x) => x.kind === 'off-point')
@@ -290,7 +301,7 @@ async function composeLocally(poet: LocalPoet, payload: AqynPayload, options: Co
       break
     }
   }
-  return best!
+  return { ...best!, heardRelevance }
 }
 
 let preparing: AbortController | null = null

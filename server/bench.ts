@@ -7,6 +7,7 @@ import { availablePoets, getPoet } from './provider.ts'
  * npm run bench -- v1           56 заданий версии 1
  * npm run bench -- 10           только первые 10
  * npm run bench -- dev          восемь заданий для настройки
+ * npm run bench -- dev2         14 заданий для настройки 2.1: вопросы, свет и заряд, длинный разговор
  * npm run bench -- resume       продолжить прерванный прогон
  * npm run bench -- judge gemini оценка последнего прогона независимой моделью
  * npm run bench -- export f     ответы без имён в файл
@@ -36,7 +37,7 @@ if (command === 'export') {
   if (!names.length && !getPoet()) fail('Нет ни одной модели. Впишите ключи в .env или задайте AQYN_PROVIDER=local.')
   console.log(`Модели напрямую: ${names.join(', ') || 'нет'}. AYTYS Engine: ${getPoet()?.name ?? 'выключен'}.`)
   const unfinished = command === 'resume' ? last() : undefined
-  const tasks = unfinished?.tasks ?? (command === 'dev' ? readTasks('bench-tasks.json') : command === 'v1' ? readTasks() : readTasks('bench-tasks-60.json').slice(0, Number(command) || Infinity))
+  const tasks = unfinished?.tasks ?? (command === 'dev' ? readTasks('bench-tasks.json') : command === 'dev2' ? readTasks('bench-tasks-dev2.json') : command === 'v1' ? readTasks() : readTasks('bench-tasks-60.json').slice(0, Number(command) || Infinity))
   const run = await runBenchmark(tasks, (item, current) => {
     const auto = item.lines && measureLines(item.lines)
     console.log(`${item.task} / ${item.system}: ${auto ? `рифма ${auto.rhyme}, ритм ${auto.rhythm}, строк в размере ${auto.exact}, ${(item.ms / 1000).toFixed(0)} с\n  ${item.lines!.join('\n  ')}` : `ошибка: ${item.error}`}`)

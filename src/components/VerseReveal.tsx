@@ -63,7 +63,7 @@ export function VerseReveal({ lines, playing, msPerChar = 38, onLine, onDone, cl
         {lines.map((line, i) => {
           const shown = i < cursor.line ? line.length : i === cursor.line ? cursor.char : 0
           const current = playing && i === cursor.line
-          const tone = finished ? 'text-milk' : current ? 'text-gold-lit [text-shadow:0_0_38px_rgb(214_179_106/.45)]' : 'text-milk/45'
+          const tone = finished ? 'text-milk' : current ? 'text-gold-lit [text-shadow:0_0_38px_color-mix(in_srgb,var(--color-gold)_45%,transparent)]' : 'text-milk/45'
           return (
             <p key={line} className={`transition-colors ${current ? 'duration-150' : 'duration-700'} ${tone} ${lineClassName}`}>
               {line.slice(0, shown)}

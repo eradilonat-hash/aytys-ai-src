@@ -1,13 +1,17 @@
 import { Check, RotateCcw, Save, SlidersHorizontal } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { prefersReducedMotion } from '../../hooks/useCanvasLoop'
 import { analyse, matchWinner, tally, totals, type Match } from '../../lib/match'
 import { CRITERIA, CRITERION_KEYS, MAX, type Criterion } from '../../engine/aytys-judge.service'
 import { GoldButton } from '../GoldButton'
 import { GoldParticles } from '../GoldParticles'
 import { RingBust } from '../RingBust'
+import { playPhrase } from '../../lib/audio'
+import { useProfile } from '../../state/ProfileProvider'
+import { Shashu } from '../Shashu'
 import { RoundReview } from './RoundReview'
+import { Scoreboard } from './Scoreboard'
 
 const ease = [0.16, 1, 0.3, 1] as const
 
@@ -40,23 +44,32 @@ export function MatchResults({ match, name, saved, onSave, onAgain, onSetup }: {
   }, [revealed])
 
   const [review, setReview] = useState<number | null>(null)
+  const { sound, effects } = useProfile()
   const score = tally(match.results)
   const points = totals(match.results)
   const byModel = match.turns.some((t) => t.evaluation?.source === 'model')
   const winner = matchWinner(match)
+  // Жеңіс әуені нәтиже жарияланған сәтте ойналады. Ескі нәтиже ашылғанда үнсіз.
+  const waited = useRef(false)
+  useEffect(() => {
+    if (!revealed) return void (waited.current = true)
+    if (waited.current && sound) return playPhrase(winner === 'ai' ? 'end' : 'win')
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [revealed])
   const { human, ai, strongest, weakest, best, assisted } = analyse(match)
   const glow = (side: 'human' | 'ai') => (!revealed ? 0.6 : winner === side || winner === 'draw' ? 1 : 0.28)
 
   return (
     <motion.main initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }} className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain">
       <GoldParticles count={90} burst={revealed ? 'win' : 'wait'} active={!revealed} className="absolute inset-x-0 top-0 h-[32rem] w-full" />
+      {revealed && effects && <Shashu className="absolute inset-x-0 top-0 z-10 h-[38rem] w-full" />}
       <div className="relative mx-auto max-w-5xl px-4 pt-7 pb-36 md:px-8 md:pt-10 md:pb-14">
         <h2 className="text-center text-[clamp(1.9rem,4.6vw,3.6rem)] leading-tight tracking-[0.02em]">АЙТЫС АЯҚТАЛДЫ</h2>
 
         <div className="relative mx-auto mt-3 grid max-w-3xl grid-cols-[1fr_auto_1fr] items-end gap-2">
           {(['human', 'ai'] as const).map((side) => (
             <motion.div key={side} className={`${side === 'ai' ? 'order-3' : 'order-1'} min-w-0 text-center`} animate={{ opacity: glow(side), scale: revealed && winner === side ? 1.06 : 1 }} transition={{ duration: 0.9, ease }}>
-              <RingBust kind={side} yaw={side === 'ai' ? -0.45 : 0.45} active={!revealed || winner === side} className="h-36 w-full md:h-60" />
+              <RingBust kind={side} yaw={side === 'ai' ? -0.45 : 0.45} active={!revealed || winner === side} speaking={revealed && winner === side && side === 'ai'} className="h-36 w-full md:h-60" />
               <p className={`truncate font-display text-xl md:text-2xl ${side === 'ai' ? 'text-gold' : ''}`}>{side === 'ai' ? 'AI АҚЫН' : name}</p>
             </motion.div>
           ))}
@@ -70,7 +83,7 @@ export function MatchResults({ match, name, saved, onSave, onAgain, onSetup }: {
         {/* Түйін екі жақтың арасында тербеліп, жеңімпазға тоқтайды. */}
         <div aria-hidden className="relative mx-auto mt-6 h-1.5 max-w-3xl border-y border-gold/35">
           <motion.span
-            className="absolute top-1/2 h-3 w-20 -translate-1/2 rounded-full bg-gradient-to-r from-transparent via-gold-lit to-transparent shadow-[0_0_34px_6px_rgb(243_220_164/.55)]"
+            className="absolute top-1/2 h-3 w-20 -translate-1/2 rounded-full bg-gradient-to-r from-transparent via-gold-lit to-transparent shadow-[0_0_34px_6px_color-mix(in_srgb,var(--color-gold-lit)_55%,transparent)]"
             initial={{ left: '50%' }}
             animate={{ left: revealed ? { human: '16%', ai: '84%', draw: '50%' }[winner] : ['50%', '10%', '90%', '14%', '86%', '30%', '70%', '50%'] }}
             transition={revealed ? { type: 'spring', stiffness: 90, damping: 14 } : { duration: 2.5, ease: 'easeInOut' }}
@@ -119,15 +132,7 @@ export function MatchResults({ match, name, saved, onSave, onAgain, onSetup }: {
             </div>
             <section aria-label="Раундтар" className="mt-10">
               <h3 className="border-b border-milk/12 pb-3 text-2xl">Раундтар</h3>
-              <ul>
-                {match.results.map((r) => (
-                  <li key={r.round} className="flex min-h-14 items-center gap-4 border-b border-milk/8">
-                    <span className="w-24">{r.round}-раунд</span>
-                    <span className="flex-1 font-display text-xl tabular-nums"><span className={r.winner === 'human' ? 'text-milk' : 'text-ash'}>{r.human}</span> : <span className={r.winner === 'ai' ? 'text-gold' : 'text-ash'}>{r.ai}</span></span>
-                    <button type="button" onClick={() => setReview(r.round)} className="min-h-11 px-3 text-gold-lit underline-offset-4 hover:underline">Талдау</button>
-                  </li>
-                ))}
-              </ul>
+              <Scoreboard results={match.results} name={name} onReview={setReview} />
             </section>
             <p className="mt-8 max-w-3xl text-sm leading-relaxed text-ash">
               {byModel
