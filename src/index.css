@@ -135,3 +135,31 @@
   50% { box-shadow: 0 24px 90px -10px rgb(214 179 106 / 0.95), inset 0 1px 0 rgb(255 255 255 / 0.5); }
 }
 .cta-breathe { animation: cta-breathe 3.4s ease-in-out infinite; }
+
+:root { --bar: 4rem; }
+/* Телефондағы төменгі мәзір бет соңындағы мазмұнды жаппауы керек. */
+@media (max-width: 767px) { body { padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom)); } }
+
+/* Үлкен экранда көрсетілім кезінде мәтін алыстан да оқылады. */
+@media (display-mode: fullscreen) and (min-width: 1600px) { :root { font-size: 112.5%; } }
+
+.rays {
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--color-gold) 26%, transparent) 0deg 7deg, transparent 7deg 20deg);
+  mask: radial-gradient(closest-side, #000 12%, transparent 88%);
+  animation: slow-spin 70s linear infinite;
+}
+
+/* Кілемнің бұрышындағыдай өрнек. */
+.corner {
+  position: relative;
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 1px solid color-mix(in srgb, var(--color-gold) 55%, transparent);
+    pointer-events: none;
+  }
+  &::before { top: 0.6rem; left: 0.6rem; border-width: 1px 0 0 1px; border-top-left-radius: 0.9rem; }
+  &::after { right: 0.6rem; bottom: 0.6rem; border-width: 0 1px 1px 0; border-bottom-right-radius: 0.9rem; }
+}

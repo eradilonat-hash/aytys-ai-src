@@ -1,6 +1,7 @@
 import { motion } from 'motion/react'
 import type { Turn } from '../../lib/match'
 import { CRITERIA, CRITERION_KEYS } from '../../engine/aytys-judge.service'
+import { FavoriteButton } from '../FavoriteButton'
 import { VerseReveal } from '../VerseReveal'
 
 const VERSE = 'font-display text-[clamp(0.95rem,4.5vw,1.3rem)] leading-[1.6] sm:text-2xl md:text-[1.7rem] lg:text-[clamp(1.15rem,3.6cqi,1.85rem)]'
@@ -37,7 +38,10 @@ export function PoemMessage({ turn, name, live = false, showScore = true, onReci
         animate={{ scaleY: 1 }}
         transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
       />
-      <p className={`mb-1.5 text-sm ${ai ? 'text-gold' : 'text-milk/65'}`}>{name}</p>
+      <div className="mb-1.5 flex h-6 items-center gap-1">
+        <p className={`text-sm ${ai ? 'text-gold' : 'text-milk/65'}`}>{name}</p>
+        {!live && <FavoriteButton lines={turn.lines} author={ai ? 'AI ақын' : 'Өзім'} className="-my-2" />}
+      </div>
       {live ? (
         <VerseReveal lines={turn.lines} playing msPerChar={32} onDone={onRecited} onLine={onLine} lineClassName={VERSE} />
       ) : (

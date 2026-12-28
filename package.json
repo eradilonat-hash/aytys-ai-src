@@ -16,6 +16,7 @@
     "check:ai": "node server/check.ts",
     "bench": "node server/bench.ts",
     "research": "node server/research.ts",
+    "icons": "node scripts/icons.ts",
     "knowledge": "node server/cultural-knowledge.service.ts"
   },
   "dependencies": {

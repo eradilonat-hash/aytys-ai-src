@@ -1,15 +1,11 @@
 import { ChevronDown } from 'lucide-react'
 import { LEVELS, STYLES } from '../../data/verses'
+import { formatDate } from '../../lib/dates'
 import { matchWinner, tally, topicName } from '../../lib/match'
 import { useProfile } from '../../state/ProfileProvider'
+import { FavoriteButton } from '../FavoriteButton'
 import { Sheet } from '../Sheet'
 
-// Кейбір браузерлерде қазақша ай атаулары жоқ, сондықтан Intl қолданылмайды.
-const MONTHS = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан']
-const formatDate = (time: number) => {
-  const d = new Date(time)
-  return `${d.getDate()} ${MONTHS[d.getMonth()]}, ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`
-}
 const OUTCOME = { human: 'Жеңіс', ai: 'Жеңіліс', draw: 'Тең' }
 
 export function HistorySheet({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -36,7 +32,7 @@ export function HistorySheet({ open, onClose }: { open: boolean; onClose: () => 
                 <div className="space-y-5 py-5">
                   {match.turns.map((turn) => (
                     <div key={turn.id} className={`pl-4 ${turn.side === 'ai' ? 'border-l border-gold' : 'border-l border-milk/50'}`}>
-                      <p className="mb-1 text-sm text-ash">{turn.side === 'ai' ? 'AI ақын' : 'Сен'}{turn.score ? `, ${turn.score.total} ұпай` : ''}</p>
+                      <div className="flex items-center justify-between"><p className="mb-1 text-sm text-ash">{turn.side === 'ai' ? 'AI ақын' : 'Сен'}{turn.score ? `, ${turn.score.total} ұпай` : ''}</p><FavoriteButton lines={turn.lines} author={turn.side === 'ai' ? 'AI ақын' : 'Өзім'} /></div>
                       <div className="font-display text-lg leading-snug">{turn.lines.map((line, i) => <p key={i}>{line}</p>)}</div>
                     </div>
                   ))}

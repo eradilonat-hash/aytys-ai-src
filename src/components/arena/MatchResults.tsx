@@ -9,7 +9,9 @@ import { GoldParticles } from '../GoldParticles'
 import { RingBust } from '../RingBust'
 import { playPhrase } from '../../lib/audio'
 import { useProfile } from '../../state/ProfileProvider'
+import { Confetti } from '../Confetti'
 import { Shashu } from '../Shashu'
+import { VictoryRays } from '../VictoryRays'
 import { RoundReview } from './RoundReview'
 import { Scoreboard } from './Scoreboard'
 
@@ -62,6 +64,8 @@ export function MatchResults({ match, name, saved, onSave, onAgain, onSetup }: {
   return (
     <motion.main initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }} className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain">
       <GoldParticles count={90} burst={revealed ? 'win' : 'wait'} active={!revealed} className="absolute inset-x-0 top-0 h-[32rem] w-full" />
+      {revealed && winner === 'human' && <VictoryRays className="absolute inset-x-0 top-0 h-[34rem] overflow-hidden" />}
+      {revealed && effects && winner === 'human' && <Confetti className="fixed inset-0 z-30 h-full w-full" />}
       {revealed && effects && <Shashu className="absolute inset-x-0 top-0 z-10 h-[38rem] w-full" />}
       <div className="relative mx-auto max-w-5xl px-4 pt-7 pb-36 md:px-8 md:pt-10 md:pb-14">
         <h2 className="text-center text-[clamp(1.9rem,4.6vw,3.6rem)] leading-tight tracking-[0.02em]">АЙТЫС АЯҚТАЛДЫ</h2>

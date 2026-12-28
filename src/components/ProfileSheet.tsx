@@ -1,10 +1,16 @@
 import { useState } from 'react'
 import { useProfile } from '../state/ProfileProvider'
+import { levelOf, RANKS, rankIndex } from '../lib/ranks'
+import { useProgress } from '../state/ProgressProvider'
+import { CurtainLink } from './Curtain'
+import { RankBadge } from './RankBadge'
 import { GoldButton } from './GoldButton'
 import { Sheet } from './Sheet'
 
 function ProfileForm({ onClose }: { onClose: () => void }) {
   const { name, stats, update } = useProfile()
+  const { progress } = useProgress()
+  const rank = rankIndex(progress.xp)
   const [draft, setDraft] = useState(name)
   const clean = draft.trim().replace(/\s+/g, ' ')
 
@@ -34,7 +40,15 @@ function ProfileForm({ onClose }: { onClose: () => void }) {
         </p>
         <GoldButton type="submit" disabled={!clean} className="mt-6 w-full">{name ? 'Сақтау' : 'Кіру'}</GoldButton>
       </form>
-      <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-milk/10 pt-6">
+      <div className="mt-8 flex items-center gap-4 rounded-2xl border border-gold/30 p-4">
+        <RankBadge rank={rank} className="size-16" />
+        <div className="min-w-0">
+          <p className="font-display text-xl text-gold-lit">{RANKS[rank].name}</p>
+          <p className="text-ash tabular-nums">{levelOf(progress.xp)}-деңгей, {progress.xp} XP</p>
+          <CurtainLink to="/profile" onClick={onClose} className="inline-flex min-h-11 items-center underline decoration-gold/50 underline-offset-4 hover:text-gold-lit">Толық профиль</CurtainLink>
+        </div>
+      </div>
+      <dl className="mt-8 grid grid-cols-2 gap-6 border-t border-milk/10 pt-6">
         <div><dt className="text-ash">Айтыс өткізді</dt><dd className="mt-1 font-display text-5xl">{stats.played}</dd></div>
         <div><dt className="text-ash">Жеңді</dt><dd className="mt-1 font-display text-5xl text-gold">{stats.won}</dd></div>
       </dl>

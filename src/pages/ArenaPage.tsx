@@ -157,7 +157,7 @@ export function ArenaPage() {
   const showResults = useCallback(() => setResultsFor(match?.id ?? null), [match?.id])
 
   return (
-    <div className="fixed inset-x-0 top-0 flex h-[var(--app-h,100dvh)] flex-col overflow-hidden bg-ink">
+    <div className={`fixed inset-x-0 top-0 flex h-[var(--app-h,100dvh)] flex-col overflow-hidden bg-ink ${match ? '' : 'max-md:pb-[calc(var(--bar)+env(safe-area-inset-bottom))]'}`}>
       <ArenaHeader onOpen={setSheet} />
       <AnimatePresence mode="wait">
         {!match ? (

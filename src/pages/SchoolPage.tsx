@@ -13,6 +13,7 @@ import {
 import { layVerse } from '../lib/voice'
 import { Footer } from '../sections/Footer'
 import { useProfile } from '../state/ProfileProvider'
+import { useProgress } from '../state/ProgressProvider'
 import { useStoredState } from '../state/storage'
 
 const ease = [0.16, 1, 0.3, 1] as const
@@ -167,11 +168,13 @@ export function SchoolPage() {
   const [stored, setProgress] = useStoredState<Progress>('aytys.school.v1', EMPTY)
   const progress = { ...EMPTY, ...stored }
   const { sound } = useProfile()
+  const { send } = useProgress()
   const advice = recommend(progress, useArenaForm())
   const [skill, setSkill] = useState<Skill>(advice.skill)
   const Exercise = VIEW[skill]
   const answer = (ok: boolean) => {
     setProgress((p) => record({ ...EMPTY, ...p }, skill, ok))
+    send({ type: 'exercise', skill, ok })
     if (ok && sound) strum(62)
   }
   const complete = SKILL_KEYS.every((k) => mastered(progress[k]))

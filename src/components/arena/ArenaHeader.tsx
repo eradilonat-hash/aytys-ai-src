@@ -1,4 +1,5 @@
 import { History, Settings2, UserRound } from 'lucide-react'
+import { FullscreenButton } from '../FullscreenButton'
 import { CurtainLink } from '../Curtain'
 import { Mark } from '../Mark'
 
@@ -19,6 +20,7 @@ export function ArenaHeader({ onOpen }: { onOpen: (sheet: ArenaSheet) => void })
       </CurtainLink>
       <h1 className="text-[1.05rem] tracking-[0.06em] whitespace-nowrap text-gold-lit md:text-xl">АЙТЫС АРЕНАСЫ</h1>
       <div className="flex justify-self-end">
+        <FullscreenButton className="max-md:hidden" />
         {ACTIONS.map(([id, label, Icon]) => (
           <button key={id} type="button" onClick={() => onOpen(id)} aria-label={label} title={label} className="icon-btn">
             <Icon className="size-5" aria-hidden />

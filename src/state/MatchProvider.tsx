@@ -1,7 +1,9 @@
 import { createContext, use, useEffect, useMemo, useReducer, useState, type Dispatch, type ReactNode } from 'react'
 import { matchReducer, matchWinner, type Match, type MatchAction } from '../lib/match'
 import { getAqyn, type Stage } from '../services/aqyn'
+import { matchEvent } from '../lib/match-event'
 import { useProfile } from './ProfileProvider'
+import { useProgress } from './ProgressProvider'
 import { readStored, writeStored } from './storage'
 
 const KEY = 'aytys.match.v2'
@@ -13,6 +15,7 @@ const Context = createContext<{ match: Match | null; dispatch: Dispatch<MatchAct
 export function MatchProvider({ children }: { children: ReactNode }) {
   const [match, dispatch] = useReducer(matchReducer, null, () => readStored<Match | null>(KEY, null))
   const { recordResult, syncMatch } = useProfile()
+  const { send } = useProgress()
   const [stage, setStage] = useState<Stage>('thinking')
   const [draft, setDraft] = useState<string[]>([])
   useEffect(() => writeStored(KEY, match), [match])
@@ -81,7 +84,9 @@ export function MatchProvider({ children }: { children: ReactNode }) {
     if (match?.status !== 'finished') return
     recordResult(match.id, matchWinner(match) === 'human')
     syncMatch(match)
-  }, [match, recordResult, syncMatch])
+    // Хабар қазылардың шешімінен бұрын шығып, жеңімпазды айтып қоймауы керек. Қайталанса да бір рет саналады.
+    setTimeout(() => send(matchEvent(match)), 4500)
+  }, [match, recordResult, syncMatch, send])
 
   const value = useMemo(() => ({ match, dispatch, stage, draft }), [match, stage, draft])
   return <Context value={value}>{children}</Context>

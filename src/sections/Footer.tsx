@@ -32,6 +32,7 @@ export function Footer() {
         </p>
         <nav aria-label="Төменгі мәзір" className="flex flex-wrap gap-x-6">
           <CurtainLink to="/arena" className="flex min-h-11 items-center transition-colors duration-300 hover:text-gold-lit">Айтыс аренасы</CurtainLink>
+          <CurtainLink to="/library" className="flex min-h-11 items-center transition-colors duration-300 hover:text-gold-lit">Кітапхана</CurtainLink>
           <CurtainLink to="/school" className="flex min-h-11 items-center transition-colors duration-300 hover:text-gold-lit">Ақын мектебі</CurtainLink>
           <CurtainLink to="/about" className="flex min-h-11 items-center transition-colors duration-300 hover:text-gold-lit">Жоба туралы</CurtainLink>
         </nav>
