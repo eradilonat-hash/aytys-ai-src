@@ -1,0 +1,201 @@
+[
+  {
+    "id": "tugan-zher",
+    "kind": "proverb",
+    "text": "Туған жердей жер болмас, туған елдей ел болмас.",
+    "topics": [
+      "dala"
+    ],
+    "source": {
+      "title": "Уикидәйек: Қазақ мақал-мәтелдері",
+      "url": "https://kk.wikiquote.org/wiki/Қазақ_мақал-мәтелдері"
+    },
+    "rights": "folklore"
+  },
+  {
+    "id": "otansyz",
+    "kind": "proverb",
+    "text": "Отансыз адам – ормансыз бұлбұл.",
+    "topics": [
+      "dala"
+    ],
+    "source": {
+      "title": "Уикидәйек: Қазақ мақал-мәтелдері",
+      "url": "https://kk.wikiquote.org/wiki/Қазақ_мақал-мәтелдері"
+    },
+    "rights": "folklore"
+  },
+  {
+    "id": "elinen-bezgen",
+    "kind": "proverb",
+    "text": "Елінен безген ер оңбас, көлінен безген қаз оңбас.",
+    "topics": [
+      "dala",
+      "namys"
+    ],
+    "source": {
+      "title": "Уикидәйек: Қазақ мақал-мәтелдері",
+      "url": "https://kk.wikiquote.org/wiki/Қазақ_мақал-мәтелдері"
+    },
+    "rights": "folklore"
+  },
+  {
+    "id": "el-ishi",
+    "kind": "proverb",
+    "text": "Ел іші – алтын бесік.",
+    "topics": [
+      "dala"
+    ],
+    "source": {
+      "title": "Уикидәйек: Қазақ мақал-мәтелдері",
+      "url": "https://kk.wikiquote.org/wiki/Қазақ_мақал-мәтелдері"
+    },
+    "rights": "folklore"
+  },
+  {
+    "id": "tugan-zherdin",
+    "kind": "proverb",
+    "text": "Туған жердің қадірін шетте жүрсең білерсің.",
+    "topics": [
+      "dala"
+    ],
+    "source": {
+      "title": "Уикидәйек: Қазақ мақал-мәтелдері",
+      "url": "https://kk.wikiquote.org/wiki/Қазақ_мақал-мәтелдері"
+    },
+    "rights": "folklore"
+  },
+  {
+    "id": "el-eldin",
+    "kind": "proverb",
+    "text": "Ел-елдің бәрі жақсы, өз елің бәрінен жақсы.",
+    "topics": [
+      "dala"
+    ],
+    "source": {
+      "title": "Уикидәйек: Қазақ мақал-мәтелдері",
+      "url": "https://kk.wikiquote.org/wiki/Қазақ_мақал-мәтелдері"
+    },
+    "rights": "folklore"
+  },
+  {
+    "id": "at-ainalyp",
+    "kind": "proverb",
+    "text": "Ат айналып қазығын табар, ел айналып елін табар.",
+    "topics": [
+      "dala",
+      "uaqyt"
+    ],
+    "source": {
+      "title": "Уикидәйек: Қазақ мақал-мәтелдері",
+      "url": "https://kk.wikiquote.org/wiki/Қазақ_мақал-мәтелдері"
+    },
+    "rights": "folklore"
+  },
+  {
+    "id": "esi-bar",
+    "kind": "proverb",
+    "text": "Есі бар жігіт елін табар, есі жоқ жігіт жаттың отын жағар.",
+    "topics": [
+      "zhastar",
+      "dala"
+    ],
+    "source": {
+      "title": "Уикидәйек: Қазақ мақал-мәтелдері",
+      "url": "https://kk.wikiquote.org/wiki/Қазақ_мақал-мәтелдері"
+    },
+    "rights": "folklore"
+  },
+  {
+    "id": "er-zhigit",
+    "kind": "proverb",
+    "text": "Ер жігіт – елінің ұлы, намысының құлы.",
+    "topics": [
+      "namys",
+      "zhastar"
+    ],
+    "source": {
+      "title": "Уикидәйек: Қазақ мақал-мәтелдері",
+      "url": "https://kk.wikiquote.org/wiki/Қазақ_мақал-мәтелдері"
+    },
+    "rights": "folklore"
+  },
+  {
+    "id": "zhaqsy-soz",
+    "kind": "proverb",
+    "text": "Жақсы сөз – жарым ырыс.",
+    "topics": [
+      "til",
+      "dostyq"
+    ],
+    "source": {
+      "title": "Уикипедия: Мақал-мәтелдер",
+      "url": "https://kk.wikipedia.org/wiki/Мақал-мәтелдер"
+    },
+    "rights": "folklore"
+  },
+  {
+    "id": "qatty-zher",
+    "kind": "proverb",
+    "text": "Қатты жерге қақ тұрар, қайратты ерге бақ тұрар.",
+    "topics": [
+      "namys"
+    ],
+    "source": {
+      "title": "Уикипедия: Мақал-мәтелдер",
+      "url": "https://kk.wikipedia.org/wiki/Мақал-мәтелдер"
+    },
+    "rights": "folklore"
+  },
+  {
+    "id": "eki-soilegen",
+    "kind": "proverb",
+    "text": "Ер жігіттің екі сөйлегені – өлгені.",
+    "topics": [
+      "namys",
+      "til"
+    ],
+    "source": {
+      "title": "Уикипедия: Мақал-мәтелдер",
+      "url": "https://kk.wikipedia.org/wiki/Мақал-мәтелдер"
+    },
+    "rights": "folklore"
+  },
+  {
+    "id": "qanbaq",
+    "kind": "proverb",
+    "text": "Қаңбақтан қашсаң, дөңбекке жолығасың.",
+    "topics": [],
+    "source": {
+      "title": "Уикипедия: Мақал-мәтелдер",
+      "url": "https://kk.wikipedia.org/wiki/Мақал-мәтелдер"
+    },
+    "rights": "folklore"
+  },
+  {
+    "id": "qaiyrymy-zhoq",
+    "kind": "proverb",
+    "text": "Қайраңы жоқ көлден без, қайырымы жоқ ерден без.",
+    "topics": [
+      "dostyq"
+    ],
+    "source": {
+      "title": "Уикипедия: Мақал-мәтелдер",
+      "url": "https://kk.wikipedia.org/wiki/Мақал-мәтелдер"
+    },
+    "rights": "folklore"
+  },
+  {
+    "id": "ataly-soz",
+    "kind": "proverb",
+    "text": "Аталы сөзге арсыз жауап қайырады.",
+    "topics": [
+      "til"
+    ],
+    "source": {
+      "title": "Уикипедия: Айтыс",
+      "url": "https://kk.wikipedia.org/wiki/Айтыс"
+    },
+    "rights": "folklore"
+  }
+]

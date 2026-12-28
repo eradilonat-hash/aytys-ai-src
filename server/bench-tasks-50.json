@@ -1,0 +1,562 @@
+[
+ {
+  "id": "humour-1",
+  "category": "humour",
+  "topic": "",
+  "style": "humorous",
+  "opponent": [
+   "Батареяң таусылса, батырлық жоқ,",
+   "Розеткаң болмаса, ақындық жоқ."
+  ]
+ },
+ {
+  "id": "humour-2",
+  "category": "humour",
+  "topic": "",
+  "style": "humorous",
+  "opponent": [
+   "Сен өлеңді интернеттен ұрлап жүрсің,",
+   "Өзіңше ақынмын деп қырланып жүрсің."
+  ]
+ },
+ {
+  "id": "humour-3",
+  "category": "humour",
+  "topic": "",
+  "style": "humorous",
+  "opponent": [
+   "Бір шелек су төгілсе, күйіп кетер,",
+   "Осындай батыр қалай айтыс етер?"
+  ]
+ },
+ {
+  "id": "humour-4",
+  "category": "humour",
+  "topic": "",
+  "style": "humorous",
+  "opponent": [
+   "Қазы жеп, қымыз ішіп көрген жоқсың,",
+   "Тойда да төр жағына келген жоқсың."
+  ]
+ },
+ {
+  "id": "humour-5",
+  "category": "humour",
+  "topic": "",
+  "style": "humorous",
+  "opponent": [
+   "Әжемнің шөберіндей шашың да жоқ,",
+   "Кемпірге ұнайтұғын жасың да жоқ."
+  ]
+ },
+ {
+  "id": "humour-6",
+  "category": "humour",
+  "topic": "",
+  "style": "humorous",
+  "opponent": [
+   "Мысығым сенен гөрі өлеңге ұста,",
+   "Мияулап ұйқас табар әр тұста."
+  ]
+ },
+ {
+  "id": "humour-7",
+  "category": "humour",
+  "topic": "",
+  "style": "humorous",
+  "opponent": [
+   "Домбыра ұстайтұғын саусағың жоқ,",
+   "Тамаққа ән салатын тамағың жоқ."
+  ]
+ },
+ {
+  "id": "philosophy-1",
+  "category": "philosophy",
+  "topic": "",
+  "style": "traditional",
+  "opponent": [
+   "Адамның өмірі де ағын судай,",
+   "Өткен күн қайта келмес, қалар тынбай."
+  ]
+ },
+ {
+  "id": "philosophy-2",
+  "category": "philosophy",
+  "topic": "",
+  "style": "traditional",
+  "opponent": [
+   "Байлық па, білім бе екен артық деген,",
+   "Осыған жауабыңды айтшы менен."
+  ]
+ },
+ {
+  "id": "philosophy-3",
+  "category": "philosophy",
+  "topic": "",
+  "style": "traditional",
+  "opponent": [
+   "Бақытты іздеп жүрміз алыс жерден,",
+   "Ол бәлкім қасымызда жүрген екен."
+  ]
+ },
+ {
+  "id": "philosophy-4",
+  "category": "philosophy",
+  "topic": "",
+  "style": "traditional",
+  "opponent": [
+   "Уақыт бәрін емдер дейді қариялар,",
+   "Кей жара жазылмайды, сен не айтасың?"
+  ]
+ },
+ {
+  "id": "philosophy-5",
+  "category": "philosophy",
+  "topic": "",
+  "style": "traditional",
+  "opponent": [
+   "Өлімнен қашып ешкім құтылмаған,",
+   "Артыңда не қалады ұмытылмаған?"
+  ]
+ },
+ {
+  "id": "philosophy-6",
+  "category": "philosophy",
+  "topic": "",
+  "style": "traditional",
+  "opponent": [
+   "Шындықты айтқан адам жалғыз қалар,",
+   "Өтірік айтқан адам досын табар."
+  ]
+ },
+ {
+  "id": "philosophy-7",
+  "category": "philosophy",
+  "topic": "",
+  "style": "traditional",
+  "opponent": [
+   "Ақыл мен жүректің қайсысы ұлы,",
+   "Қайсысы адамзаттың адал құлы?"
+  ]
+ },
+ {
+  "id": "social-1",
+  "category": "social",
+  "topic": "",
+  "style": "modern",
+  "opponent": [
+   "Қаланың ауасы да түтін болды,",
+   "Көшеде кептелістің күні болды."
+  ]
+ },
+ {
+  "id": "social-2",
+  "category": "social",
+  "topic": "",
+  "style": "modern",
+  "opponent": [
+   "Ауылдың мектебінде мұғалім жоқ,",
+   "Баланың болашағын ойлаған жоқ."
+  ]
+ },
+ {
+  "id": "social-3",
+  "category": "social",
+  "topic": "",
+  "style": "modern",
+  "opponent": [
+   "Дүкенде нанның құны өсіп кетті,",
+   "Жалақы бір аптада бітіп кетті."
+  ]
+ },
+ {
+  "id": "social-4",
+  "category": "social",
+  "topic": "",
+  "style": "modern",
+  "opponent": [
+   "Ата-ана жұмыста жүр таңнан кешке,",
+   "Баласын көретіні ұйқы-түсте."
+  ]
+ },
+ {
+  "id": "social-5",
+  "category": "social",
+  "topic": "",
+  "style": "modern",
+  "opponent": [
+   "Көршісін танымайды қала халқы,",
+   "Қайда енді қазақтың сол жақсы салты?"
+  ]
+ },
+ {
+  "id": "social-6",
+  "category": "social",
+  "topic": "",
+  "style": "modern",
+  "opponent": [
+   "Арал да тартылып жүр жылдан жылға,",
+   "Кінәлі кім екенін айтшы мұнда."
+  ]
+ },
+ {
+  "id": "social-7",
+  "category": "social",
+  "topic": "",
+  "style": "modern",
+  "opponent": [
+   "Несиеге той жасап мақтанамыз,",
+   "Ертең оны төлей алмай сасқаламыз."
+  ]
+ },
+ {
+  "id": "history-1",
+  "category": "history",
+  "topic": "",
+  "style": "traditional",
+  "opponent": [
+   "Абайдың қара сөзін оқыдың ба,",
+   "Мағынасын көңіліңе тоқыдың ба?"
+  ]
+ },
+ {
+  "id": "history-2",
+  "category": "history",
+  "topic": "",
+  "style": "traditional",
+  "opponent": [
+   "Махамбет найза ұстап, жырлап өткен,",
+   "Сен үшін намыс деген немене екен?"
+  ]
+ },
+ {
+  "id": "history-3",
+  "category": "history",
+  "topic": "",
+  "style": "traditional",
+  "opponent": [
+   "Біржан мен Сара айтысқан заман қайда,",
+   "Сол өнер бүгін бізге берер пайда?"
+  ]
+ },
+ {
+  "id": "history-4",
+  "category": "history",
+  "topic": "",
+  "style": "traditional",
+  "opponent": [
+   "Ашаршылық жылдары елім қырылды,",
+   "Сол қайғы жүрегімде терең жатыр."
+  ]
+ },
+ {
+  "id": "history-5",
+  "category": "history",
+  "topic": "",
+  "style": "traditional",
+  "opponent": [
+   "Желтоқсанда жастарым алаңға шықты,",
+   "Сен соны білесің бе, темір ақын?"
+  ]
+ },
+ {
+  "id": "history-6",
+  "category": "history",
+  "topic": "",
+  "style": "traditional",
+  "opponent": [
+   "Керуен жүрген Жібек жолдың бойы,",
+   "Бабамның сол жолда ма арман-ойы?"
+  ]
+ },
+ {
+  "id": "history-7",
+  "category": "history",
+  "topic": "",
+  "style": "traditional",
+  "opponent": [
+   "Жамбылдай жүзге келген жырау қайда,",
+   "Өлеңін айтқан халқы әр маңайда."
+  ]
+ },
+ {
+  "id": "youth-1",
+  "category": "youth",
+  "topic": "",
+  "style": "modern",
+  "opponent": [
+   "Жастардың бәрі кетті шетелге енді,",
+   "Туған жер кімге қалды, айтшы, енді?"
+  ]
+ },
+ {
+  "id": "youth-2",
+  "category": "youth",
+  "topic": "",
+  "style": "modern",
+  "opponent": [
+   "Тиктокта күні бойы отырасың,",
+   "Кітапты қай уақытта толтырасың?"
+  ]
+ },
+ {
+  "id": "youth-3",
+  "category": "youth",
+  "topic": "",
+  "style": "modern",
+  "opponent": [
+   "Диплом алып, жұмыс таппай жүрмін,",
+   "Оқудан не пайда бар, айтшы, інім?"
+  ]
+ },
+ {
+  "id": "youth-4",
+  "category": "youth",
+  "topic": "",
+  "style": "modern",
+  "opponent": [
+   "Махаббат бір хабарлама болып қалды,",
+   "Жүректің орнын смайлик алып қалды."
+  ]
+ },
+ {
+  "id": "youth-5",
+  "category": "youth",
+  "topic": "",
+  "style": "modern",
+  "opponent": [
+   "Ағылшын тілін білген алға кетті,",
+   "Қазақша сөйлегенді кім ескерді?"
+  ]
+ },
+ {
+  "id": "youth-6",
+  "category": "youth",
+  "topic": "",
+  "style": "modern",
+  "opponent": [
+   "Блогер боламын дейді бәрі бүгін,",
+   "Кім енді тартар екен елдің жүгін?"
+  ]
+ },
+ {
+  "id": "youth-7",
+  "category": "youth",
+  "topic": "",
+  "style": "modern",
+  "opponent": [
+   "Жас ақын көп сөйлейді, ісі шамалы,",
+   "Сен маған сөз үйретпе, бала, қане!"
+  ]
+ },
+ {
+  "id": "jab-1",
+  "category": "jab",
+  "topic": "",
+  "style": "traditional",
+  "opponent": [
+   "Сенің жүрегің жоқ, тек сымың бар,",
+   "Жүрексіз айтқан сөзде қандай мән бар?"
+  ]
+ },
+ {
+  "id": "jab-2",
+  "category": "jab",
+  "topic": "",
+  "style": "traditional",
+  "opponent": [
+   "Өзіңнің сөзің емес, біреудікі,",
+   "Жаттанды жыр ғой сенің бергендерің."
+  ]
+ },
+ {
+  "id": "jab-3",
+  "category": "jab",
+  "topic": "",
+  "style": "traditional",
+  "opponent": [
+   "Мен сөйлесем, сен үнсіз қалып жүрсің,",
+   "Жауап таба алмай ма, әлде қорқып жүрсің?"
+  ]
+ },
+ {
+  "id": "jab-4",
+  "category": "jab",
+  "topic": "",
+  "style": "traditional",
+  "opponent": [
+   "Анаң жоқ, атаң да жоқ, елің де жоқ,",
+   "Тегі жоқ ақынға мен сенбеймін көп."
+  ]
+ },
+ {
+  "id": "jab-5",
+  "category": "jab",
+  "topic": "",
+  "style": "traditional",
+  "opponent": [
+   "Алдыңғы жауабыңда мән болмады,",
+   "Ұйқасың да бір-біріне сай келмеді."
+  ]
+ },
+ {
+  "id": "jab-6",
+  "category": "jab",
+  "topic": "",
+  "style": "traditional",
+  "opponent": [
+   "Сен ұтылсаң, өшіріп қоса салар,",
+   "Мен ұтылсам, елімнің беті жанар."
+  ]
+ },
+ {
+  "id": "jab-7",
+  "category": "jab",
+  "topic": "",
+  "style": "traditional",
+  "opponent": [
+   "Күлгенді де, жылағанды да білмейсің,",
+   "Адамның қасіретін сен сезбейсің."
+  ]
+ },
+ {
+  "id": "rhyme-1",
+  "category": "rhyme",
+  "topic": "",
+  "style": "traditional",
+  "opponent": [
+   "Тұлпардың тұяғынан от шашылған,",
+   "Дұшпанның қабырғасы қақ ашылған."
+  ]
+ },
+ {
+  "id": "rhyme-2",
+  "category": "rhyme",
+  "topic": "",
+  "style": "traditional",
+  "opponent": [
+   "Көкжиек көкпен көмкерілген кезде,",
+   "Көңілім көктем болып кетті сөзге."
+  ]
+ },
+ {
+  "id": "rhyme-3",
+  "category": "rhyme",
+  "topic": "",
+  "style": "traditional",
+  "opponent": [
+   "Аққудың айдын көлде қанат қаққан,",
+   "Сұлуын суреттеші таңғы шақтан."
+  ]
+ },
+ {
+  "id": "rhyme-4",
+  "category": "rhyme",
+  "topic": "",
+  "style": "traditional",
+  "opponent": [
+   "Домбыраның қос ішегі сөйлеп берді,",
+   "Сырнайдың сазы қосылып күйлеп берді."
+  ]
+ },
+ {
+  "id": "rhyme-5",
+  "category": "rhyme",
+  "topic": "",
+  "style": "traditional",
+  "opponent": [
+   "Қыранның қияға ұшқан қанатындай,",
+   "Өлеңің өрге шапсын жануардай."
+  ]
+ },
+ {
+  "id": "rhyme-6",
+  "category": "rhyme",
+  "topic": "",
+  "style": "traditional",
+  "opponent": [
+   "Жүйріктің жүйрігін тек жол сынайды,",
+   "Ақынның ақынын ел таңдайды."
+  ]
+ },
+ {
+  "id": "rhyme-7",
+  "category": "rhyme",
+  "topic": "",
+  "style": "traditional",
+  "opponent": [
+   "Найзағай жарқ етеді аспан жарып,",
+   "Өлеңің өте алмас одан асып."
+  ]
+ },
+ {
+  "id": "spoken-1",
+  "category": "spoken",
+  "topic": "",
+  "style": "modern",
+  "opponent": [
+   "Әй, досым, не істеп отырсың, жағдай қалай,",
+   "Айтысқа дайынсың ба, әлде қалай?"
+  ]
+ },
+ {
+  "id": "spoken-2",
+  "category": "spoken",
+  "topic": "",
+  "style": "modern",
+  "opponent": [
+   "Қойшы енді, ол сөзіңе кім сенеді,",
+   "Бос сөзді ертеден кеш кім береді?"
+  ]
+ },
+ {
+  "id": "spoken-3",
+  "category": "spoken",
+  "topic": "",
+  "style": "modern",
+  "opponent": [
+   "Ойбай-ау, мынауың не, қызық екен,",
+   "Осыны өлең дейтін кім бар екен?"
+  ]
+ },
+ {
+  "id": "spoken-4",
+  "category": "spoken",
+  "topic": "",
+  "style": "modern",
+  "opponent": [
+   "Жарайды, мойындадым, жаман емес,",
+   "Бірақ та бұл да маған тамам емес."
+  ]
+ },
+ {
+  "id": "spoken-5",
+  "category": "spoken",
+  "topic": "",
+  "style": "modern",
+  "opponent": [
+   "Шай ішіп ап, асықпай сөйлесейік,",
+   "Кім мықты екенін бір көрсетейік."
+  ]
+ },
+ {
+  "id": "spoken-6",
+  "category": "spoken",
+  "topic": "",
+  "style": "modern",
+  "opponent": [
+   "Апам айтты: «Көп сөйлеме, көп тыңда» деп,",
+   "Сен болсаң тоқтамайсың «мен мықты» деп."
+  ]
+ },
+ {
+  "id": "spoken-7",
+  "category": "spoken",
+  "topic": "",
+  "style": "modern",
+  "opponent": [
+   "Базарда бағаны да айтысамыз,",
+   "Сенімен өлеңде де тартысамыз."
+  ]
+ }
+]

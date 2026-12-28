@@ -1,0 +1,13 @@
+node_modules
+dist
+dist-single
+.env
+.env.*
+!.env.example
+
+bench-results
+
+aytys-ai.html
+aytys-ai-source.zip
+.claude/settings.local.json
+*.log

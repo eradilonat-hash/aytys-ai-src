@@ -1,0 +1,48 @@
+[
+  {
+    "id": "unesco",
+    "kind": "tradition",
+    "text": "Айтыс 2015 жылы ЮНЕСКО-ның адамзаттың материалдық емес мәдени мұрасының репрезентативті тізіміне Қазақстан мен Қырғызстанның бірлескен ұсынысымен енді.",
+    "topics": [
+      "dombyra"
+    ],
+    "source": {
+      "title": "UNESCO: Aitysh/Aitys, art of improvisation",
+      "url": "https://ich.unesco.org/en/RL/aitysh-aitys-art-of-improvisation-00997"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "judging",
+    "kind": "tradition",
+    "text": "Айтыскердің өнері музыкалық шеберлігіне, ырғағына, тапқырлығына, даналығы мен әзіліне қарай бағаланады.",
+    "topics": [],
+    "source": {
+      "title": "UNESCO: Aitysh/Aitys, art of improvisation",
+      "url": "https://ich.unesco.org/en/RL/aitysh-aitys-art-of-improvisation-00997"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "types",
+    "kind": "tradition",
+    "text": "Айтыстың түре және сүре түрлері бар: түреде кезек бір шумақтан ауысады, сүреде ақындар ұзақ толғап айтады.",
+    "topics": [],
+    "source": {
+      "title": "Уикипедия: Айтыс",
+      "url": "https://kk.wikipedia.org/wiki/Айтыс"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "qara-olen",
+    "kind": "tradition",
+    "text": "Қара өлең 11 буынды, 4 тармақты, а-а-ә-а ұйқасымен келеді; негізгі ой үшінші-төртінші тармақта айтылады.",
+    "topics": [],
+    "source": {
+      "title": "Уикипедия: Қара өлең",
+      "url": "https://kk.wikipedia.org/wiki/Қара_өлең"
+    },
+    "rights": "fact"
+  }
+]

@@ -1,0 +1,490 @@
+[
+  {
+    "id": "p-abai",
+    "kind": "person",
+    "text": "Абай Құнанбайұлы (1845–1904) — ақын, ойшыл, «Қара сөздердің» авторы.",
+    "topics": [],
+    "names": [
+      "Абай"
+    ],
+    "works": [
+      "қара сөз"
+    ],
+    "source": {
+      "title": "Уикипедия: Абай Құнанбайұлы",
+      "url": "https://kk.wikipedia.org/wiki/Абай_Құнанбайұлы"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "p-mahambet",
+    "kind": "person",
+    "text": "Махамбет Өтемісұлы (1804–1846) — жырау, Исатай Тайманұлының серігі, «Мұнар күн» авторы.",
+    "topics": [],
+    "names": [
+      "Махамбет"
+    ],
+    "works": [
+      "Мұнар күн",
+      "Ереуіл атқа"
+    ],
+    "source": {
+      "title": "Уикипедия: Махамбет Өтемісұлы",
+      "url": "https://kk.wikipedia.org/wiki/Махамбет_Өтемісұлы"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "p-muqagali",
+    "kind": "person",
+    "text": "Мұқағали Мақатаев (1931–1976) — ақын, Қарасазда туған, «Аққулар ұйықтағанда» авторы.",
+    "topics": [],
+    "names": [
+      "Мұқағали"
+    ],
+    "works": [
+      "Аққулар ұйықтағанда",
+      "Жан азасы",
+      "Қарлығашым келдің бе"
+    ],
+    "source": {
+      "title": "Уикипедия: Мұқағали Мақатаев",
+      "url": "https://kk.wikipedia.org/wiki/Мұқағали_Мақатаев"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "p-isatai",
+    "kind": "person",
+    "text": "Исатай Тайманұлы (1791–1838) — 1836–1838 жылғы көтерілістің басшысы, батыр.",
+    "topics": [],
+    "names": [
+      "Исатай"
+    ],
+    "source": {
+      "title": "Уикипедия: Исатай Тайманұлы",
+      "url": "https://kk.wikipedia.org/wiki/Исатай_Тайманұлы"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "p-auezov",
+    "kind": "person",
+    "text": "Мұхтар Әуезов (1897–1961) — жазушы, «Абай жолы» романының авторы.",
+    "topics": [],
+    "names": [
+      "Мұхтар",
+      "Әуезов"
+    ],
+    "works": [
+      "Абай жолы"
+    ],
+    "source": {
+      "title": "Уикипедия: Мұхтар Әуезов",
+      "url": "https://kk.wikipedia.org/wiki/Мұхтар_Әуезов"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "p-shoqan",
+    "kind": "person",
+    "text": "Шоқан Уәлиханов (1835–1865) — ғалым, этнограф, «Манас» жырының бір бөлігін жазып алған.",
+    "topics": [],
+    "names": [
+      "Шоқан"
+    ],
+    "source": {
+      "title": "Уикипедия: Шоқан Уәлиханов",
+      "url": "https://kk.wikipedia.org/wiki/Шоқан_Уәлиханов"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "p-ybyrai",
+    "kind": "person",
+    "text": "Ыбырай Алтынсарин (1841–1889) — ағартушы, педагог, жазушы.",
+    "topics": [],
+    "names": [
+      "Ыбырай"
+    ],
+    "works": [
+      "Қазақ хрестоматиясы"
+    ],
+    "source": {
+      "title": "Уикипедия: Ыбырай Алтынсарин",
+      "url": "https://kk.wikipedia.org/wiki/Ыбырай_Алтынсарин"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "p-ahmet",
+    "kind": "person",
+    "text": "Ахмет Байтұрсынұлы (1872–1937) — ақын, ғалым, қазақ әліпбиінің реформаторы, «Маса» авторы.",
+    "topics": [],
+    "names": [
+      "Ахмет Байтұрсын",
+      "Байтұрсын"
+    ],
+    "works": [
+      "Қырық мысал",
+      "Тіл құралы"
+    ],
+    "source": {
+      "title": "Уикипедия: Ахмет Байтұрсынұлы",
+      "url": "https://kk.wikipedia.org/wiki/Ахмет_Байтұрсынұлы"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "p-mirzhaqyp",
+    "kind": "person",
+    "text": "Міржақып Дулатұлы (1885–1935) — ақын, «Бақытсыз Жамал» романының авторы.",
+    "topics": [],
+    "names": [
+      "Міржақып"
+    ],
+    "works": [
+      "Оян қазақ",
+      "Бақытсыз Жамал"
+    ],
+    "source": {
+      "title": "Уикипедия: Міржақып Дулатұлы",
+      "url": "https://kk.wikipedia.org/wiki/Міржақып_Дулатұлы"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "p-magzhan",
+    "kind": "person",
+    "text": "Мағжан Жұмабаев (1893–1938) — ақын, «Батыр Баян» поэмасының авторы.",
+    "topics": [],
+    "names": [
+      "Мағжан"
+    ],
+    "works": [
+      "Батыр Баян"
+    ],
+    "source": {
+      "title": "Уикипедия: Мағжан Жұмабаев",
+      "url": "https://kk.wikipedia.org/wiki/Мағжан_Жұмабаев"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "p-shakarim",
+    "kind": "person",
+    "text": "Шәкәрім Құдайбердіұлы (1858–1931) — ақын, философ, Абайдың ізбасары.",
+    "topics": [],
+    "names": [
+      "Шәкәрім"
+    ],
+    "source": {
+      "title": "Уикипедия: Шәкәрім Құдайбердіұлы",
+      "url": "https://kk.wikipedia.org/wiki/Шәкәрім_Құдайбердіұлы"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "p-abylai",
+    "kind": "person",
+    "text": "Абылай хан (Әбілмансұр) 1771–1781 жылдары хан болған; Кенесары — оның немересі.",
+    "topics": [],
+    "names": [
+      "Абылай"
+    ],
+    "source": {
+      "title": "Уикипедия: Абылай хан",
+      "url": "https://kk.wikipedia.org/wiki/Абылай_хан"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "p-kenesary",
+    "kind": "person",
+    "text": "Кенесары хан (1802–1847) — 1837–1847 жылғы қозғалыстың көсемі, Абылай ханның немересі.",
+    "topics": [],
+    "names": [
+      "Кенесары"
+    ],
+    "source": {
+      "title": "Уикипедия: Кенесары хан",
+      "url": "https://kk.wikipedia.org/wiki/Кенесары_хан"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "p-qurmangazy",
+    "kind": "person",
+    "text": "Құрманғазы Сағырбайұлы — күйші, «Сарыарқа», «Адай» күйлерінің авторы.",
+    "topics": [],
+    "names": [
+      "Құрманғазы"
+    ],
+    "works": [
+      "Балбырауын"
+    ],
+    "source": {
+      "title": "Уикипедия: Құрманғазы Сағырбайұлы",
+      "url": "https://kk.wikipedia.org/wiki/Құрманғазы_Сағырбайұлы"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "p-qasym",
+    "kind": "person",
+    "text": "Қасым Аманжолов (1911–1955) — ақын.",
+    "topics": [],
+    "names": [
+      "Қасым Аманжолов"
+    ],
+    "works": [
+      "Дариға сол қыз"
+    ],
+    "source": {
+      "title": "Уикипедия: Қасым Аманжолов",
+      "url": "https://kk.wikipedia.org/wiki/Қасым_Аманжолов"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "p-saken",
+    "kind": "person",
+    "text": "Сәкен Сейфуллин (1894–1938) — ақын, жазушы, мемлекет қайраткері.",
+    "topics": [],
+    "names": [
+      "Сәкен"
+    ],
+    "source": {
+      "title": "Уикипедия: Сәкен Сейфуллин",
+      "url": "https://kk.wikipedia.org/wiki/Сәкен_Сейфуллин"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "p-bauyrzhan",
+    "kind": "person",
+    "text": "Бауыржан Момышұлы (1910–1982) — қолбасшы, жазушы.",
+    "topics": [],
+    "names": [
+      "Бауыржан"
+    ],
+    "source": {
+      "title": "Уикипедия: Бауыржан Момышұлы",
+      "url": "https://kk.wikipedia.org/wiki/Бауыржан_Момышұлы"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "p-qanysh",
+    "kind": "person",
+    "text": "Қаныш Сәтбаев (1899–1964) — геолог, академик.",
+    "topics": [],
+    "names": [
+      "Қаныш",
+      "Сәтбаев"
+    ],
+    "source": {
+      "title": "Уикипедия: Қаныш Сәтбаев",
+      "url": "https://kk.wikipedia.org/wiki/Қаныш_Сәтбаев"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "p-farabi",
+    "kind": "person",
+    "text": "Әл-Фараби (870–950) — Отырарда туған ойшыл, ғалым.",
+    "topics": [],
+    "names": [
+      "Фараби"
+    ],
+    "source": {
+      "title": "Уикипедия: Әбу Насыр Әл-Фараби",
+      "url": "https://kk.wikipedia.org/wiki/Әбу_Насыр_Әл-Фараби"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "p-tole",
+    "kind": "person",
+    "text": "Төле, Қазыбек, Әйтеке — қазақтың ұлы үш биі.",
+    "topics": [],
+    "names": [
+      "Төле би"
+    ],
+    "source": {
+      "title": "Уикипедия: Төле би",
+      "url": "https://kk.wikipedia.org/wiki/Төле_би"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "p-qazybek",
+    "kind": "person",
+    "text": "Қазыбек би — Төле, Әйтеке билермен бірге қазақтың ұлы үш биінің бірі.",
+    "topics": [],
+    "names": [
+      "Қазыбек"
+    ],
+    "source": {
+      "title": "Уикипедия: Қазыбек би",
+      "url": "https://kk.wikipedia.org/wiki/Қазыбек_би"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "p-aiteke",
+    "kind": "person",
+    "text": "Әйтеке би — Төле, Қазыбек билермен бірге қазақтың ұлы үш биінің бірі.",
+    "topics": [],
+    "names": [
+      "Әйтеке"
+    ],
+    "source": {
+      "title": "Уикипедия: Әйтеке би",
+      "url": "https://kk.wikipedia.org/wiki/Әйтеке_би"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "p-dina",
+    "kind": "person",
+    "text": "Дина Нұрпейісова (1861–1955) — күйші, композитор.",
+    "topics": [],
+    "names": [
+      "Дина Нұрпейісова"
+    ],
+    "source": {
+      "title": "Уикипедия: Дина Нұрпейісова",
+      "url": "https://kk.wikipedia.org/wiki/Дина_Нұрпейісова"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "p-aliya",
+    "kind": "person",
+    "text": "Әлия Молдағұлова (1925–1944) — мерген, Кеңес Одағының Батыры.",
+    "topics": [],
+    "names": [
+      "Әлия Молдағұлова"
+    ],
+    "source": {
+      "title": "Уикипедия: Әлия Молдағұлова",
+      "url": "https://kk.wikipedia.org/wiki/Әлия_Молдағұлова"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "p-manshuk",
+    "kind": "person",
+    "text": "Мәншүк Мәметова (1922–1943) — пулеметші, Кеңес Одағының Батыры.",
+    "topics": [],
+    "names": [
+      "Мәншүк"
+    ],
+    "source": {
+      "title": "Уикипедия: Мәншүк Мәметова",
+      "url": "https://kk.wikipedia.org/wiki/Мәншүк_Мәметова"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "p-aqan",
+    "kind": "person",
+    "text": "Ақан сері Қорамсаұлы (1843–1913) — ақын, әнші, сазгер.",
+    "topics": [],
+    "names": [
+      "Ақан сері"
+    ],
+    "source": {
+      "title": "Уикипедия: Ақан сері",
+      "url": "https://kk.wikipedia.org/wiki/Ақан_сері"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "p-zhanibek",
+    "kind": "person",
+    "text": "Керей мен Жәнібек Қазақ хандығын құрған (1465).",
+    "topics": [],
+    "names": [
+      "Жәнібек"
+    ],
+    "source": {
+      "title": "Уикипедия: Қазақ хандығы",
+      "url": "https://kk.wikipedia.org/wiki/Қазақ_хандығы"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "p-kerei",
+    "kind": "person",
+    "text": "Керей мен Жәнібек Қазақ хандығын құрған (1465).",
+    "topics": [],
+    "names": [
+      "Керей хан"
+    ],
+    "source": {
+      "title": "Уикипедия: Қазақ хандығы",
+      "url": "https://kk.wikipedia.org/wiki/Қазақ_хандығы"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "e-khandyq",
+    "kind": "event",
+    "text": "Қазақ хандығын Керей мен Жәнібек 1465 жылы құрған.",
+    "topics": [],
+    "keys": [
+      "хандығ",
+      "хандық"
+    ],
+    "source": {
+      "title": "Уикипедия: Қазақ хандығы",
+      "url": "https://kk.wikipedia.org/wiki/Қазақ_хандығы"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "e-anyraqai",
+    "kind": "event",
+    "text": "Аңырақай шайқасында (1729–1730) қазақтар жоңғарды жеңген.",
+    "topics": [],
+    "keys": [
+      "аңырақай"
+    ],
+    "source": {
+      "title": "Уикипедия: Аңырақай шайқасы",
+      "url": "https://kk.wikipedia.org/wiki/Аңырақай_шайқасы"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "e-shubyryndy",
+    "kind": "event",
+    "text": "Ақтабан шұбырынды — 1723–1727 жылғы жоңғар шапқыншылығы.",
+    "topics": [],
+    "keys": [
+      "ақтабан",
+      "шұбырынды"
+    ],
+    "source": {
+      "title": "Уикипедия: Ақтабан шұбырынды",
+      "url": "https://kk.wikipedia.org/wiki/Ақтабан_шұбырынды"
+    },
+    "rights": "fact"
+  },
+  {
+    "id": "e-zheltoqsan",
+    "kind": "event",
+    "text": "Желтоқсан көтерілісі 1986 жылғы 17–18 желтоқсанда Алматыда болған.",
+    "topics": [],
+    "keys": [
+      "желтоқсан"
+    ],
+    "source": {
+      "title": "Уикипедия: Желтоқсан көтерілісі",
+      "url": "https://kk.wikipedia.org/wiki/Желтоқсан_көтерілісі"
+    },
+    "rights": "fact"
+  }
+]
